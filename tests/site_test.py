@@ -85,3 +85,85 @@ def run(page, base, check):
     core = page.locator('#srcList input[data-src="SRD 5.1"]').is_checked()
     volo = page.locator("#srcList input[data-src=\"Volo's Guide to Monsters\"]")
     check(core and volo.count() == 1 and not volo.is_checked(), "Sources: core on, supplements listed but off")
+    page.keyboard.press("Escape")
+
+    # Sources bar (shared sources.js v2.0, STYLE 6n): SRD + official facts on by default; OGL and CC BY third-party opt in
+    page.evaluate("Object.keys(localStorage).filter(k => k.startsWith('dnd.lic.')).forEach(k => localStorage.removeItem(k))")
+    ogl_reqs = []
+    page.on("request", lambda r: ogl_reqs.append(r.url) if "lic-ogl" in r.url else None)
+    allq = "?ed=2014&circle=moon&lvl=20&locked=1&swarms=1"
+    load(allq)
+    boxes = page.locator("#licCtl input[data-lic]").evaluate_all("l => l.map(i => [i.dataset.lic, i.checked])")
+    check(dict(boxes) == {"std": True, "facts": True, "ogl": False, "third": False}, f"Sources bar: Standard and facts on, OGL/third-party off by default ({boxes})")
+    bar = page.locator("#licCtl").inner_text()
+    check(page.locator("#licCtl .lic-n").count() == 4 and "252" in bar and "92" in bar, f"each source class shows its count ({bar!r})")
+    n_std = page.locator("#list .card").count()
+    check(page.locator("#list .card .lic-badge.lic-std, #list .card .lic-badge.lic-facts").count() == n_std, f"default list: each card has an SRD or facts badge ({n_std})")
+    page.click("#srcSum"); page.click("#srcAll"); page.keyboard.press("Escape"); page.wait_for_timeout(200)
+    check(page.locator("#others .lic-badge.lic-facts").count() > 0, "other-book beasts carry the facts badge")
+    page.click("#srcSum"); page.click("#srcCore"); page.keyboard.press("Escape"); page.wait_for_timeout(200)
+    page.wait_for_timeout(200)
+    check(not ogl_reqs, "the OGL file is not fetched until OGL is ticked")
+    page.locator("#licCtl input[data-lic=ogl]").check()
+    page.wait_for_function("document.querySelectorAll('#list .card .lic-badge.lic-ogl').length > 200", timeout=15000)
+    n_ogl = page.locator("#list .card .lic-badge.lic-ogl").count()
+    check(n_ogl == 252 and ogl_reqs and "lic=std.facts.ogl" in page.url, f"OGL loads on demand and adds 252 Beasts ({n_ogl}, link keeps it)")
+    page.locator("#licCtl input[data-lic=std]").uncheck()
+    page.locator("#licCtl input[data-lic=facts]").uncheck()
+    page.wait_for_timeout(300)
+    check(page.locator("#list .card .lic-badge.lic-std, #list .card .lic-badge.lic-facts").count() == 0 and page.locator("#list .card").count() == 252
+          and page.locator("#othersSec").is_hidden(), "unticking Standard and facts leaves only the OGL Beasts")
+    page.locator("#licCtl input[data-lic=ogl]").uncheck()
+    page.locator("#licCtl input[data-lic=third]").check()
+    page.wait_for_function("document.querySelectorAll('#list .card .lic-badge.lic-third').length > 50", timeout=15000)
+    check(page.locator("#list .card").count() == 92, f"Third-party (CC BY / ORC) alone lists the 92 Black Flag Beasts ({page.locator('#list .card').count()})")
+    # Books filter: the third-party books are listed under "Third-party" and are on
+    page.click("#srcSum")
+    check("Third-party" in page.locator("#srcList .src-group").evaluate_all("l => l.map(e => e.textContent)") and page.locator('#srcList input[data-src="Black Flag SRD"]').is_checked(),
+          "Books filter lists the Black Flag SRD under Third-party, ticked")
+    page.keyboard.press("Escape")
+
+    # Wild Shape limits still apply: a level 2 druid sees only CR 1/4 or lower, no fly or swim (2014), among OGL Beasts too
+    load("?ed=2014&circle=standard&lvl=2&lic=ogl")
+    crs = page.eval_on_selector_all("#list .card:not(.locked) .cr", "els => els.map(e => e.textContent.trim())")
+    check(crs and all(c in CR_OK_LVL2 for c in crs), f"OGL Beasts follow the level 2 CR limit ({sorted(set(crs) - CR_OK_LVL2)})")
+    bad = page.evaluate("""() => fetch('data/lic-ogl.json').then(r => r.json()).then(d => {
+        const ids = [...document.querySelectorAll('#list .card:not(.locked)[data-id]')].map(c => c.dataset.id);
+        return d.beasts.filter(e => ids.includes(e.id)).filter(e => { const s = e.editions['2014'].speed; return s.fly || s.swim; }).map(e => e.name);
+    })""")
+    check(not bad, f"OGL Beasts follow the 2014 fly/swim limits at level 2 ({bad})")
+
+    # an OGL stat block: full text, DPR, its book and the OGL credit; a deep link loads the class without ticking it
+    page.goto(base + "?ed=2014&circle=moon&lvl=20#beast=ogl-akhlut-tob2", wait_until="load")
+    page.wait_for_selector("#detail[open] .dsb", timeout=15000)
+    body = page.locator("#dBody").inner_text()
+    check(page.inner_text("#dTitle") == "Akhlut" and "Pack Tactics" in body and "Open Game License" in body and "Tome of Beasts 2" in body,
+          "#beast=ogl-akhlut-tob2 opens the full OGL stat block with its credit")
+    check("Damage per round" in body and page.locator("#dBody .lic-badge.lic-ogl").count() == 1, "an OGL stat block shows damage per round and the OGL badge")
+    check(not page.locator("#licCtl input[data-lic=ogl]").is_checked(), "a deep link to an OGL beast does not tick OGL")
+    page.keyboard.press("Escape")
+    page.wait_for_timeout(200)
+
+    # Credits: each book's Section 15 / CC BY line and the full OGL; no private box until a pack is loaded
+    page.locator("#licCtl [data-lic-credits]").click()
+    page.wait_for_selector("dialog.lic-dlg[open]", timeout=3000)
+    dlg = page.locator("dialog.lic-dlg").inner_text()
+    check("Tome of Beasts 2" in dlg and "Black Flag SRD. Copyright 2023 Open Design LLC" in dlg and "ORC NOTICE" in dlg and "Creative Commons" in dlg, "Credits lists each book's Section 15 line and the Black Flag ORC notice")
+    page.locator("dialog.lic-dlg summary").click()
+    pre = page.locator("dialog.lic-dlg pre").inner_text()
+    check("OPEN GAME LICENSE" in pre.upper() and "15. COPYRIGHT NOTICE" in pre, "Credits carries the full OGL 1.0a with Section 15")
+    check(page.locator("#licCtl input[data-lic=private]").count() == 0, "no Private full text box without a loaded pack")
+    import os, tempfile
+    fake = os.path.join(tempfile.mkdtemp(), "test-pack.json")
+    with open(fake, "w", encoding="utf-8") as f:
+        json.dump({"v": 1, "kind": "dnd-private-pack", "built": "test", "texts": {"monster": {"cavebear|MM": "TEST PACK TEXT for the Cave Bear."}}}, f)
+    page.locator("dialog.lic-dlg input[data-lic-file]").set_input_files(fake)
+    page.wait_for_function("document.querySelector('#licCtl input[data-lic=private]')", timeout=5000)
+    page.locator("dialog.lic-dlg [data-lic-close]").click()
+    check(not page.locator("#licCtl input[data-lic=private]").is_checked(), "a loaded pack adds the Private full text box, unticked")
+    page.goto(base + "?ed=2014&circle=moon&lvl=20&lic=std.facts.private#beast=cave-bear", wait_until="load")
+    page.wait_for_selector("#detail[open] .dsb", timeout=15000)
+    priv = page.locator("#dBody .lic-text-private")
+    check(priv.count() == 1 and "TEST PACK TEXT" in priv.inner_text(), "with Private ticked, a facts beast shows the pack text, marked private")
+    page.keyboard.press("Escape")
+    page.evaluate("indexedDB.deleteDatabase('dnd-pack'); Object.keys(localStorage).filter(k => k.startsWith('dnd.lic.')).forEach(k => localStorage.removeItem(k))")

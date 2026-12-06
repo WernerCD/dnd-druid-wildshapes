@@ -19,11 +19,13 @@ A searchable list of every beast a D&D 5e druid can Wild Shape into, for **stand
 - Star your known forms, hide beasts you never use (eye icon, with a "Show hidden" toggle), and keep notes on any beast.
 - **Profiles**: one per druid, each with its own stars, hidden beasts, notes and settings. Everything is saved in your browser; **Export backup** / **Import backup** (the ⋯ menu next to Profile) move it to another device or restore it.
 - Source material links for every book, a separate change log page, and a **Print my forms** button.
+- A **Sources** bar (shared `sources.js` v2.0): Standard (SRD) and Official, facts only are on by default; OGL and Third-party (CC BY / ORC) add 252 and 92 third-party Beasts with full stat blocks, under the same Wild Shape limits; Credits lists every licence line and the full OGL. Each card carries a badge for its class.
 - An index of beasts from later official books (Volo's/Monsters of the Multiverse, Tomb of Annihilation, Icewind Dale, Spelljammer, Bigby, the 2024 Monster Manual and others).
 
 ## Data and copyright
 - Full stat blocks come only from the System Reference Documents 5.1 and 5.2 (CC BY 4.0), retrieved through the [Open5e](https://open5e.com) API (`source/open5e-srd-2014.json`, `source/open5e-srd-2024.json`).
 - Five 2014 Monster Manual beasts that aren't in the SRD (Allosaurus, Ankylosaurus, Pteranodon, Cave Bear, Giant Lizard variant) show only the key numbers from the original Google Sheet, marked *summary*.
+- Third-party Beasts (opt-in) come from Open Game Content under the OGL 1.0a (Tome of Beasts 1-3, Creature Codex, Monstrous Menagerie) and the Black Flag SRD (CC BY 4.0), via Open5e; the Sources bar's Credits lists their Section 15 / attribution lines.
 - Beasts from other official books are an index of facts only: name, CR, size, speeds and the book. Their stat blocks are Wizards of the Coast's copyright and are deliberately left out.
 - Creature descriptions and Wild Shape tips (`data-src/descriptions.json`) were written for this site.
 - Profiles, notes, starred forms and the combat tracker are stored only in your browser (`localStorage`); nothing is sent anywhere.
@@ -37,6 +39,7 @@ A searchable list of every beast a D&D 5e druid can Wild Shape into, for **stand
 | `source/` | Raw inputs: Open5e SRD 5.1/5.2 exports, and the original Google Sheet as `.xlsx` and JSON |
 | `data-src/descriptions.json` | Original creature descriptions and tips |
 | `data-src/other-beasts.json` | Index of non-SRD beasts (facts only) |
+| `data-src/lic-ogl.json`, `data-src/lic-third.json` | Third-party Beasts (OGL 1.0a / CC BY 4.0) with full stat blocks, exported by the private dnd-superset; the build turns them into `site/data/lic-ogl.json` / `lic-third.json`, loaded only when a reader ticks that class |
 | `tools/check_site.py` | Smoke check of the pages and data (shared D&D Toolbox file) |
 
 ## Run locally

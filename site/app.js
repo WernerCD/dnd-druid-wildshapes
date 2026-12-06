@@ -57,6 +57,12 @@
   (function () { var t = store.get('ws.trk', null); if (t) { state.trackerOpen = !!t.open; state.trackerMin = !!t.min; } })();
 
   var DATA = null;
+  /* licence classes (shared sources.js v2.0, STYLE 6n): std = SRD stat blocks, facts = official books outside the SRD
+     (the other-books index and the sheet's summary beasts), ogl / third = third-party Beasts with full stat blocks
+     (fetched only when ticked), private = the reader's own pack */
+  var LIC = null, LICDATA = { ogl: null, third: null }, licOn = ['std', 'facts'], licCountEd = null;
+  function licHas(k) { return licOn.indexOf(k) >= 0; }
+  function licOf(e, b) { return e.lic || (b && b.full === false ? 'facts' : 'std'); }
   var $ = function (s) { return document.querySelector(s); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
   var crText = function (cr) { return cr === 0.125 ? '1/8' : cr === 0.25 ? '1/4' : cr === 0.5 ? '1/2' : String(cr); };
@@ -130,7 +136,9 @@
   function isCore(k) { return window.DndSources ? DndSources.isCore(k) : CORE.indexOf(k) >= 0; }
   function sortBooks(keys) { return window.DndSources ? DndSources.sort(keys) : keys.slice().sort(); }
   if (!state.srcSel || typeof state.srcSel !== 'object') state.srcSel = coreSel();
-  function srcOn(k) { return !!state.srcSel[k]; }
+  /* third-party books follow their Sources class: on unless switched off here (stored as "!<book>") */
+  function isThird(k) { return window.DndSources ? DndSources.info(k).group === 5 : false; }
+  function srcOn(k) { return isThird(k) ? !state.srcSel['!' + k] : !!state.srcSel[k]; }
   function allBooks() {
     var o = {};
     DATA.beasts.forEach(function (e) { for (var ed in e.editions) o[srcKey(e.editions[ed].source)] = 1; });
@@ -302,7 +310,7 @@
     var keys = sortBooks(Object.keys(seen));
     $('#srcLinks').innerHTML = keys.map(function (k) {
       var u = BOOK_URL[k];
-      var note = k === "Boo's Astral Menagerie" ? ' (in the Spelljammer: Adventures in Space set)' : /^SRD/.test(k) ? ' (free, CC-BY-4.0)' : '';
+      var note = k === "Boo's Astral Menagerie" ? ' (in the Spelljammer: Adventures in Space set)' : /^SRD/.test(k) ? ' (free, CC-BY-4.0)' : isThird(k) ? ' (third-party; Sources > Credits has its licence line)' : '';
       return '<li><i class="dot"' + hueAttr(k) + '></i>' + (u ? '<a href="' + u + '" target="_blank" rel="noopener">' + esc(k) + '</a>' : esc(k)) + esc(note) + '</li>';
     }).join('');
   }
@@ -535,6 +543,7 @@
   }
   function render() {
     if (!DATA) return;
+    if (LIC && licCountEd !== state.ed) { licCountEd = state.ed; LIC.counts(licCounts()); }
     var foc = focusKey();
     var r = rules(state.ed, state.circle, state.level, state.wis);
     renderRules(r);
@@ -544,6 +553,7 @@
     DATA.beasts.forEach(function (e) {
       var b = block(e);
       if (!b) return;
+      if (!licHas(licOf(e, b))) return;
       if (e.elemental && state.ed !== '2014') return;
       if (e.swarm && !state.swarms) return;
       var el = eligibility(e, b, r);
@@ -664,10 +674,10 @@
       (b.pp ? '<div><span>PP</span><b>' + b.pp + '</b></div>' : '') +
       (dpr(b) ? '<div title="Average damage per round if every attack hits (and every save fails)' + (dprCharge(b) ? '; ' + dprCharge(b) + ' on a turn it charges or pounces' : '') + '"><span>DPR</span><b>' + dpr(b) + '</b>' + (dprCharge(b) ? '<span class="small"> (' + dprCharge(b) + ')</span>' : '') + '</div>' : '') + '</div>' +
       '<div class="moves">' + moves(b.speed) + '</div>' +
-      '<div class="src">' + srcTag(b.source) + '</div>' +
+      '<div class="src">' + srcTag(b.source) + ' ' + DndSources.badge(licOf(e, b)) + '</div>' +
       (el.ok ? '' : '<div class="why">' + esc(el.why.join(' · ')) + '</div>') +
       noteHTML(e.id) +
-      (state.detail === 'stats' ? cardStats(b) : state.detail === 'full' ? sbBody(b, r, true) : '') +
+      (state.detail === 'stats' ? cardStats(b) : state.detail === 'full' ? sbBody(b, r, true, e.lic ? licCredit(e.lic, b) : '') : '') +
       '</article>';
   }
 
@@ -705,7 +715,7 @@
   /* beasts from other books, as rows for the merged list */
   function otherRows(r, q) {
     return (DATA.others || []).filter(function (o) {
-      if (o.edition !== state.ed) return false;
+      if (o.edition !== state.ed || !licHas('facts')) return false;
       if (!srcOn(o.sourceName || o.source)) return false;
       if (q && (o.name + ' ' + o.sourceName).toLowerCase().indexOf(q) < 0) return false;
       if (state.favOnly && !state.favs[favKey(o.id)]) return false;
@@ -727,9 +737,10 @@
       '<div class="card-top"><div><h3>' + esc(o.name) + '</h3></div><span class="cr">CR ' + esc(o.crText) + '</span></div>' +
       '<div class="meta">' + esc(o.size || '') + ' &middot; basics only</div>' +
       '<div class="moves">' + moves(o.speed) + '</div>' +
-      '<div class="src">' + srcTag(book) + '</div>' +
+      '<div class="src">' + srcTag(book) + ' ' + DndSources.badge('facts') + '</div>' +
       (el.ok ? '' : '<div class="why">' + esc(el.why.join(' · ')) + '</div>') +
       (state.detail !== 'basic' ? '<p class="small muted nostats">Full stats are in ' + esc(book) + '.</p>' : '') +
+      (state.detail === 'full' ? packBlock(o.name, book) : '') +
       '</article>';
   }
 
@@ -738,11 +749,11 @@
     var c = {};
     DATA.beasts.forEach(function (e) {
       var b = e.editions[state.ed];
-      if (!b || (e.elemental && state.ed !== '2014')) return;
+      if (!b || (e.elemental && state.ed !== '2014') || !licHas(licOf(e, b))) return;
       var k = srcKey(b.source); c[k] = (c[k] || 0) + 1;
     });
     (DATA.others || []).forEach(function (o) {
-      if (o.edition !== state.ed) return;
+      if (o.edition !== state.ed || !licHas('facts')) return;
       var k = o.sourceName || o.source; c[k] = (c[k] || 0) + 1;
     });
     return c;
@@ -750,7 +761,7 @@
   function renderSources() {
     var c = sourceCounts(), keys = sortBooks(Object.keys(c));
     var on = keys.filter(srcOn).length, q = state.srcQ.trim().toLowerCase();
-    $('#srcSum').textContent = 'Sources' + (on === keys.length ? '' : ' (' + on + ' of ' + keys.length + ')');
+    $('#srcSum').textContent = 'Books' + (on === keys.length ? '' : ' (' + on + ' of ' + keys.length + ')');
     $('#srcPick').classList.toggle('filtered', on !== keys.length);
     var lastGroup = null;
     $('#srcList').innerHTML = keys.filter(function (k) { return !q || k.toLowerCase().indexOf(q) >= 0; }).map(function (k) {
@@ -761,7 +772,10 @@
   }
   function setSources(keys, on) {
     var sel = Object.assign({}, state.srcSel);
-    keys.forEach(function (k) { if (on) sel[k] = true; else delete sel[k]; });
+    keys.forEach(function (k) {
+      if (isThird(k)) { if (on) delete sel['!' + k]; else sel['!' + k] = true; }
+      else if (on) sel[k] = true; else delete sel[k];
+    });
     update({ srcSel: sel });
   }
   function visibleSrcKeys() {
@@ -770,7 +784,7 @@
 
   function renderOthers(r, q) {
     var list = (DATA.others || []).filter(function (o) {
-      if (o.edition !== state.ed) return false;
+      if (o.edition !== state.ed || !licHas('facts')) return false;
       if (!srcOn(o.sourceName || o.source)) return false;
       if (q && (o.name + ' ' + o.sourceName).toLowerCase().indexOf(q) < 0) return false;
       if (!sizeOK(o.size)) return false;
@@ -788,7 +802,7 @@
       var o = x.o;
       return '<div class="other' + (x.ok ? '' : ' locked') + '"' + hueAttr(o.sourceName || o.source) + '><b>' + esc(o.name) + '</b> <span class="cr">CR ' + esc(o.crText) + '</span>' +
         '<div class="meta">' + esc(o.size || '') + '</div><div class="moves">' + moves(o.speed) + '</div>' +
-        '<div class="src">' + srcTag(o.sourceName || o.source) + (o.verified ? '' : ' &middot; unverified') + '</div></div>';
+        '<div class="src">' + srcTag(o.sourceName || o.source) + (o.verified ? '' : ' &middot; unverified') + ' ' + DndSources.badge('facts') + '</div></div>';
     }).join('');
   }
 
@@ -803,8 +817,9 @@
     var el = eligibility(e, b, r);
     var eds = Object.keys(e.editions).sort();
     var h = '<div class="sb-head"><h2 id="dTitle">' + esc(b.name) + '</h2>' +
-      '<p class="sb-sub" data-links>' + esc(b.size) + ' <span class="dsb-ctype" data-ctype="' + esc(b.type) + '">' + esc(b.type) + '</span>' + (b.swarm ? ' (swarm)' : '') + ', CR ' + b.crText + ' ' + bookLink(b.source) + '</p></div>';
-    if (eds.length > 1) {
+      '<p class="sb-sub" data-links>' + esc(b.size) + ' <span class="dsb-ctype" data-ctype="' + esc(b.type) + '">' + esc(b.type) + '</span>' + (b.swarm ? ' (swarm)' : '') + ', CR ' + b.crText + ' ' + bookLink(b.source) + ' ' + DndSources.badge(licOf(e, b)) + '</p></div>';
+    if (e.lic) h += '<p class="small muted">A third-party 5th edition Beast (2014-style stat block). The Wild Shape limits below use the ' + dlgEd + ' rules, as for any Beast; check with your DM before using third-party forms.</p>';
+    else if (eds.length > 1) {
       h += '<div class="ed-tabs" role="tablist">' + eds.map(function (x) {
         return '<button type="button" role="tab" data-ed-tab="' + x + '" aria-selected="' + (x === dlgEd) + '">' + x + ' rules' + (e.names[x] !== b.name ? '' : '') + '</button>';
       }).join('') + '</div>';
@@ -817,8 +832,9 @@
       '<div class="mn-actions"><button type="button" class="btn primary" data-transform="' + e.id + '" data-ted="' + dlgEd + '">Transform' + (e.elemental ? ' (2 uses)' : '') + '</button>' +
       '<button type="button" class="btn" data-fav="' + e.id + '" aria-pressed="' + isFav + '">' + (isFav ? '&#9733; Known form' : '&#9734; Mark as known form') + '</button>' +
       '<button type="button" class="btn" data-hide="' + e.id + '" aria-pressed="' + isHid + '">' + (isHid ? 'Show in list again' : 'Hide from list') + '</button></div></div>';
-    h += sbBody(b, r);
+    h += sbBody(b, r, false, e.lic ? licCredit(e.lic, b) : '');
     if (b.note) h += '<p class="small">' + esc(b.note) + '</p>';
+    if (licOf(e, b) === 'facts') h += packBlock(b.name, srcKey(b.source));
     h += '<div class="wsnote">' + (el.ok ? '<b>Available</b> to a ' + (r.moonActive ? 'Moon' : 'standard') + ' druid at level ' + state.level + ' (' + dlgEd + ' rules).' :
       '<b>Not yet available</b> at level ' + state.level + ': ' + esc(el.why.join('; ')) + '.') +
       ' Faded scores (Int/Wis/Cha) are replaced by your own.</div>';
@@ -828,10 +844,26 @@
     d.querySelector('.dlg').scrollTop = 0;
   }
   /* full stat block: the shared renderer (STYLE.md 6i), with Wild Shape's own notes in its hooks */
-  function sbBody(b, r, mini) {
+  function sbBody(b, r, mini, source) {
     var acx = r.moonAC && b.type === 'Beast' ? ' <span class="small">&rarr; ' + Math.max(b.ac, r.moonAC) + ' with Circle Forms</span>' : '';
     var hpx = dpr(b) ? ' &nbsp; <b>Damage per round</b> ~' + dpr(b) + (dprCharge(b) ? ', ~' + dprCharge(b) + ' with a charge or pounce' : '') + ' <span class="small muted">(all attacks hit)</span>' : '';
-    return DndStatblock.html(b, { ed: b.edition || state.ed, mini: !!mini, after: { ac: acx, hp: hpx } });
+    var o = { ed: b.edition || state.ed, mini: !!mini, after: { ac: acx, hp: hpx } };
+    if (source) o.source = source;
+    return DndStatblock.html(b, o);
+  }
+  /* one-line credit under a third-party stat block (the full licence and Section 15 are in Sources > Credits) */
+  function licCredit(cls, b) {
+    var bk = srcKey(b.source) + (b.page ? ' p.' + b.page : '');
+    return cls === 'ogl' ? 'From ' + bk + ': Open Game Content under the Open Game License 1.0a, via Open5e. Sources > Credits has the licence and Section 15.'
+      : 'From ' + bk + ', CC BY 4.0, via Open5e. Sources > Credits has the attribution.';
+  }
+  /* official books outside the SRD: the reader's own private pack text, when "Private full text" is ticked */
+  function packBlock(name, book) {
+    if (!licHas('private')) return '';
+    var t = DndSources.pack.text('monster', name, book);
+    if (!t) return '<p class="small muted">Your private pack has no text for this beast.</p>';
+    return '<div class="lic-text-private" data-dice data-links><p class="small">' + DndSources.badge('private') + ' From your private pack (this browser only)</p>' +
+      t.split(/\n+/).map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') + '</div>';
   }
 
   /* ---------- controls ---------- */
@@ -955,7 +987,47 @@
   /* deep link #beast=<id>[&ed=2014] opens that beast's stat block (the hub search links here, STYLE.md 6j) */
   function openFromHash() {
     var m = /^#beast=([\w-]+)(?:&ed=(2014|2024))?/.exec(location.hash);
-    if (m && DATA && DATA.beasts.some(function (x) { return x.id === m[1]; })) openDetail(m[1], m[2]);
+    if (!m || !DATA) return;
+    if (DATA.beasts.some(function (x) { return x.id === m[1]; })) openDetail(m[1], m[2]);
+    else if (/^(ogl|third)-/.test(m[1])) licLoad();   /* a third-party beast opens once its class file loads */
+  }
+
+  /* ---------- licence classes: counts, lazy class files ---------- */
+  function licCounts() {
+    if (!DATA) return {};
+    var std = 0, facts = 0;
+    DATA.beasts.forEach(function (e) {
+      var b = e.editions[state.ed];
+      if (!b || e.lic || (e.elemental && state.ed !== '2014')) return;
+      if (licOf(e, b) === 'facts') facts++; else std++;
+    });
+    (DATA.others || []).forEach(function (o) { if (o.edition === state.ed) facts++; });
+    return { std: std, facts: facts, ogl: (DATA.lic.ogl || {}).count || 0, third: (DATA.lic.third || {}).count || 0 };
+  }
+  /* a deep link, the combat tracker or a starred form may name a third-party beast: load its class (without ticking it) */
+  function licNeeded(k) {
+    var re = new RegExp('(^|[^a-z])' + k + '-[a-z0-9]'), p = prof();
+    if (re.test(decodeURIComponent(location.hash))) return true;
+    if (p.combat && !p.combat.done && re.test(p.combat.id)) return true;
+    return Object.keys(state.favs).some(function (f) { return re.test(f); });
+  }
+  function licLoad() {
+    ['ogl', 'third'].forEach(function (k) {
+      if (!(licHas(k) || licNeeded(k)) || LICDATA[k] || !(DATA.lic[k] || {}).count) return;
+      LICDATA[k] = 'loading';
+      $('#count').textContent = 'Loading ' + DndSources.LIC[k].label + ' beasts...';
+      DndSources.load('data/lic-' + k + '.json?v=dev').then(function (d) {
+        LICDATA[k] = d.beasts;
+        d.beasts.forEach(function (e) {
+          e.names['2024'] = e.names['2014'];
+          e.editions['2024'] = e.editions['2014'];   /* one 5e stat block; each edition's Wild Shape rules apply to it */
+          DATA.beasts.push(e);
+        });
+        renderSourceLinks();
+        render();
+        openFromHash();
+      }).catch(function (err) { LICDATA[k] = null; $('#count').textContent = 'Could not load ' + DndSources.LIC[k].label + ' (' + err.message + ')'; });
+    });
   }
   window.addEventListener('hashchange', openFromHash);
   document.addEventListener('input', function (ev) {
@@ -1299,8 +1371,21 @@
 
   fetch('data/beasts.json?v=dev').then(function (r) { return r.json(); }).then(function (d) {
     DATA = d;
-    $('#generated').textContent = 'Data built ' + d.generated + ' · ' + d.beasts.length + ' creatures with stat blocks, ' + (d.others || []).length + ' more from other books.';
+    d.lic = d.lic || {};
+    var lc = function (k) { return (d.lic[k] && d.lic[k].count) || 0; };
+    $('#generated').textContent = 'Data built ' + d.generated + ' · ' + d.beasts.length + ' creatures with stat blocks, ' + (d.others || []).length + ' more from other books; ' +
+      lc('ogl') + ' OGL and ' + lc('third') + ' CC BY third-party Beasts.';
+    LIC = DndSources.control({
+      el: $('#licCtl'), site: 'dnd-druid-wildshapes', def: ['std', 'facts'], counts: licCounts(),
+      credits: { std: 'Stat blocks from the System Reference Document 5.1 and 5.2 by Wizards of the Coast LLC, licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode" rel="noopener">Creative Commons Attribution 4.0 International License</a>, retrieved through the <a href="https://open5e.com" rel="noopener">Open5e</a> API.',
+        facts: 'Beasts from official Wizards of the Coast books outside the SRD: only their name, CR, size, speeds and book (plus the key numbers of five 2014 Monster Manual beasts from the original Wild Shape sheet). Read each stat block in the book named on the card.',
+        ogl: (d.lic.ogl || {}).credits || [], third: (d.lic.third || {}).credits || [] },
+      onChange: function (on) { licOn = on; licLoad(); render(); }
+    });
+    licCountEd = state.ed;
+    licOn = LIC.on();
     renderSourceLinks();
+    licLoad();
     render();
     openFromHash();
   }).catch(function (err) {

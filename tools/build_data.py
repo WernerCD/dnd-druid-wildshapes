@@ -9,6 +9,16 @@ Inputs (all in the repo):
   source/sheet-skills.json      "Skill Index" tab of the original Google Sheet
   data-src/descriptions.json    original descriptions + wild shape tips
   data-src/other-beasts.json    index of non-SRD beasts from later books (name/CR/size/speed only)
+  data-src/lic-ogl.json         third-party Beasts under the OGL 1.0a (Tome of Beasts 1-3, Creature Codex, Monstrous
+  data-src/lic-third.json       Menagerie) / CC BY 4.0 (Black Flag SRD): FULL stat blocks, exported by the private
+                                dnd-superset (tools/export_site.py lic) with their Section 15 / attribution lines.
+                                Each becomes site/data/lic-<class>.json, fetched only when a reader ticks that class
+                                in the Sources bar (shared sources.js v2.0, STYLE 6n).
+
+Output: site/data/beasts.json {"generated", "beasts": [...], "others": [...],
+          "lic": {"ogl"|"third": {"count", "credits": [{name, line}], "books": {code: name}}}}
+        site/data/lic-<class>.json {"generated", "class", "beasts": [...]}: entries in the beasts shape, with
+          "lic" and a single 2014-format block (the page uses it for both rules editions).
 
 Run:  python tools/build_data.py
 """
@@ -225,6 +235,98 @@ def from_sheet(row, canon, skills_idx):
     }
 
 
+LIC_KINDS = {"trait": "traits", "action": "actions", "bonus_action": "bonusActions", "reaction": "reactions"}
+LIC_WANT = {"ogl": "OGL-1.0a", "third": "CC-BY-4.0"}
+
+
+def lic_text(t):
+    """Superset text -> the plain text the SRD blocks use (the page's attack and damage parsing reads it)."""
+    t = str(t or "").replace("\u2019", "'").replace("<br>", "\n").replace("<br/>", "\n")
+    t = re.sub(r"<[^>]+>", "", t)
+    t = re.sub(r"\[/?\+\]", "", t)   # Open5e ToB3 markup
+    t = re.sub(r"\*\*(.+?)\*\*", r"\1", t)
+    t = re.sub(r"(?<![A-Za-z0-9])_(.+?)_(?![A-Za-z0-9])", r"\1", t)
+    return t.strip()
+
+
+def lic_beast(r, cls):
+    """A superset Beast (lic-<class>.json) -> this site's beast entry, with a full 2014-format stat block."""
+    cr = r.get("cr") or 0
+    cr = float(cr)
+    sp = dict(r.get("speed") or {})
+    if r.get("hover"):
+        sp["hover"] = True
+    blocks_ = {v: [] for v in LIC_KINDS.values()}
+    for b in r.get("text_blocks") or []:
+        blocks_[LIC_KINDS.get(b.get("kind"), "actions")].append({"name": lic_text(b.get("name")), "desc": lic_text(b.get("text"))})
+    name = lic_text(r["name"])
+    size = " or ".join(x.strip().capitalize() for x in (r.get("size") or "").split(" or ") if x.strip())
+    b = {
+        "edition": "2014",
+        "source": r.get("source_name") or r["source"],
+        "book": r["source"],
+        "full": True,
+        "name": name,
+        "size": size,
+        "type": (r.get("type") or "").title(),
+        "swarm": name.startswith("Swarm of"),
+        "align": r.get("alignment") or "",
+        "cr": cr,
+        "crText": cr_str(cr),
+        "ac": r.get("ac"),
+        "acNote": lic_text(r.get("ac_note")),
+        "hp": r.get("hp"),
+        "hd": (r.get("hit_dice") or "").replace(" ", ""),
+        "speed": norm_speed(sp),
+        "abilities": {k: (r.get("abilities") or {}).get(k, 10) for k in ("str", "dex", "con", "int", "wis", "cha")},
+        "saves": r.get("saves") or {},
+        "skills": r.get("skills") or {},
+        "senses": r.get("senses") or [],
+        "pp": r.get("passive_perception"),
+        "lang": lic_text(r.get("languages")),
+        "vuln": lic_text(r.get("vulnerabilities")), "resist": lic_text(r.get("resistances")),
+        "immune": lic_text(r.get("immunities")), "condImmune": lic_text(r.get("condition_immunities")),
+        **blocks_,
+    }
+    b["multiattack"] = any(a["name"] == "Multiattack" for a in b["actions"])
+    if r.get("page"):
+        b["page"] = r["page"]
+    b = multi_first(b)
+    b = {k: v for k, v in b.items() if v not in ("", None, {}) or k in ("hp", "ac", "cr", "speed")}
+    for k in ("traits", "actions", "bonusActions", "reactions"):
+        b.setdefault(k, [])
+    eid = f"{cls}-{slug(name)}-{slug(r['source'].replace('o5e-', ''))}"
+    return {"id": eid, "name": name, "lic": cls, "names": {"2014": name}, "editions": {"2014": b},
+            "desc": "", "tip": "", "elemental": False, "swarm": b["swarm"]}
+
+
+def load_lic(cls):
+    """data-src/lic-<cls>.json -> (entries, summary for beasts.json). Refuses a wrong licence or anything scraped."""
+    p = DSRC / f"lic-{cls}.json"
+    if not p.exists():
+        return [], {"count": 0, "credits": [], "books": {}}
+    doc = load(p)
+    want = LIC_WANT[cls]
+    assert doc.get("class") == cls and doc.get("license") == want, f"{p.name}: must be class {cls}, licence {want}"
+    rows, books, seen = [], {}, set()
+    for r in doc.get("records", {}).get("beast", []):
+        assert r.get("license") == want, f"{r['name']}: licence {r.get('license')} in {p.name}"
+        assert not r.get("scraped") and r.get("source_dataset") != "dnd-data", f"{r['name']}: scraped record refused"
+        if (r.get("type") or "").lower() != "beast" or (r.get("cr") or 0) > 6:
+            continue
+        e = lic_beast(r, cls)
+        n, i = e["id"], 2
+        while e["id"] in seen:
+            e["id"] = f"{n}-{i}"; i += 1
+        seen.add(e["id"])
+        books[r["source"]] = r.get("source_name") or r["source"]
+        rows.append(e)
+    rows.sort(key=lambda e: (e["name"], e["editions"]["2014"]["book"]))
+    summary = {"count": len(rows), "credits": [{"name": c["name"], "line": c["line"]} for c in doc.get("credits", [])],
+               "books": books}
+    return rows, summary
+
+
 def write_search(beasts):
     """site/search.json for the hub's "Search every tool" box (STYLE.md 6j): names and short facts only."""
     items = []
@@ -331,12 +433,22 @@ def main():
             "desc": (desc.get(o["name"]) or {}).get("desc", ""),
         })
 
+    today = __import__("datetime").date.today().isoformat()
+    OUT.parent.mkdir(parents=True, exist_ok=True)
+    lic = {}
+    for cls in ("ogl", "third"):
+        rows, lic[cls] = load_lic(cls)
+        assert not {e["id"] for e in rows} & {e["id"] for e in entries.values()}, f"{cls}: id clash with SRD beasts"
+        lp = OUT.parent / f"lic-{cls}.json"
+        with open(lp, "w", encoding="utf-8") as f:
+            json.dump({"generated": today, "class": cls, "beasts": rows}, f, ensure_ascii=False, separators=(",", ":"))
+        print(f"{cls}: {len(rows)} beasts, {len(lic[cls]['books'])} books -> site/data/lic-{cls}.json ({lp.stat().st_size // 1024} KB)")
     data = {
-        "generated": __import__("datetime").date.today().isoformat(),
+        "generated": today,
         "beasts": sorted(entries.values(), key=lambda e: e["name"]),
         "others": sorted(others, key=lambda o: (-o["cr"], o["name"])),
+        "lic": lic,
     }
-    OUT.parent.mkdir(parents=True, exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, separators=(",", ":"))
     write_search(data["beasts"])
