@@ -163,6 +163,10 @@ def run(page, base, check):
     check(not page.locator("#licCtl input[data-lic=private]").is_checked(), "a loaded pack adds the Private full text box, unticked")
     page.goto(base + "?ed=2014&circle=moon&lvl=20&lic=std.facts.private#beast=cave-bear", wait_until="load")
     page.wait_for_selector("#detail[open] .dsb", timeout=15000)
+    try:  # the pack comes from IndexedDB asynchronously; the card re-renders once it is ready
+        page.wait_for_selector("#dBody .lic-text-private", timeout=5000)
+    except Exception:
+        pass
     priv = page.locator("#dBody .lic-text-private")
     check(priv.count() == 1 and "TEST PACK TEXT" in priv.inner_text(), "with Private ticked, a facts beast shows the pack text, marked private")
     page.keyboard.press("Escape")

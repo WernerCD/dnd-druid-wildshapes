@@ -1380,7 +1380,11 @@
       credits: { std: 'Stat blocks from the System Reference Document 5.1 and 5.2 by Wizards of the Coast LLC, licensed under the <a href="https://creativecommons.org/licenses/by/4.0/legalcode" rel="noopener">Creative Commons Attribution 4.0 International License</a>, retrieved through the <a href="https://open5e.com" rel="noopener">Open5e</a> API.',
         facts: 'Beasts from official Wizards of the Coast books outside the SRD: only their name, CR, size, speeds and book (plus the key numbers of five 2014 Monster Manual beasts from the original Wild Shape sheet). Read each stat block in the book named on the card.',
         ogl: (d.lic.ogl || {}).credits || [], third: (d.lic.third || {}).credits || [] },
-      onChange: function (on) { licOn = on; licLoad(); render(); }
+      onChange: function (on) {
+        licOn = on; licLoad(); render();
+        /* a pack that finishes loading (or a box ticked) while a card is open redraws that card */
+        if ($('#detail').open && dlgId && DATA.beasts.some(function (x) { return x.id === dlgId; })) openDetail(dlgId, dlgEd);
+      }
     });
     licCountEd = state.ed;
     licOn = LIC.on();
