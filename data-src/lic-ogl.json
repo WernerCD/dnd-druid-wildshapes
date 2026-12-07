@@ -1,5 +1,5 @@
 {
- "generated": "by dnd-superset tools/export_site.py lic at b0781d15 on 2026-12-05 -- do not edit by hand; re-export from the superset",
+ "generated": "by dnd-superset tools/export_site.py lic at f851c849 on 2026-12-07 -- do not edit by hand; re-export from the superset",
  "class": "ogl",
  "license": "OGL-1.0a",
  "notice": "Open Game Content under the Open Game License 1.0a; the site shows the full licence and these Section 15 lines.",
@@ -49,7 +49,7 @@
    "url": "https://koboldpress.com/tome-of-beasts-3/"
   }
  ],
- "count": 252,
+ "count": 262,
  "records": {
   "beast": [
    {
@@ -328,6 +328,12 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 17 (3d8 + 4) slashing damage. If the allosaurus moves at least 10 feet towards its target before making this attack  it gains advantage on the attack."
      }
+    ],
+    "environments": [
+     "grassland",
+     "jungle",
+     "mountains",
+     "swamp"
     ]
    },
    {
@@ -569,6 +575,12 @@
       "name": "Tail",
       "text": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 17 (3d8 + 4) bludgeoning damage. If the target is a Large or smaller creature  it makes a DC 14 Strength saving throw. On a failure  it is knocked prone."
      }
+    ],
+    "environments": [
+     "grassland",
+     "jungle",
+     "mountains",
+     "swamp"
     ]
    },
    {
@@ -620,6 +632,9 @@
       "name": "Rock",
       "text": "Ranged Weapon Attack: +5 to hit, range 25/50 ft., one target. Hit: 6 (1d6+3) bludgeoning damage."
      }
+    ],
+    "environments": [
+     "jungle"
     ]
    },
    {
@@ -773,6 +788,11 @@
       "name": "Beak",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6+2) slashing damage."
      }
+    ],
+    "environments": [
+     "forest",
+     "grassland",
+     "swamp"
     ]
    },
    {
@@ -815,6 +835,10 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +1 to hit, reach 5 ft., one target. Hit: 1 piercing damage."
      }
+    ],
+    "environments": [
+     "grassland",
+     "jungle"
     ]
    },
    {
@@ -935,6 +959,10 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 1 piercing damage. If this damage would reduce a Small or larger target to 0 hit points  the target takes no damage from this attack."
      }
+    ],
+    "environments": [
+     "forest",
+     "grassland"
     ]
    },
    {
@@ -1046,6 +1074,10 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 1 piercing damage. If this damage would reduce a Small or larger target to 0 hit points  the target takes no damage from this attack."
      }
+    ],
+    "environments": [
+     "caverns",
+     "forest"
     ]
    },
    {
@@ -1197,6 +1229,10 @@
       "name": "Claws",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6+2) slashing damage."
      }
+    ],
+    "environments": [
+     "forest",
+     "mountains"
     ]
    },
    {
@@ -1314,6 +1350,60 @@
     ]
    },
    {
+    "id": "bloodhawk.o5e-a5e-mm.2014",
+    "name": "Bloodhawk",
+    "source": "o5e-a5e-mm",
+    "source_name": "Monstrous Menagerie",
+    "license": "OGL-1.0a",
+    "edition": "2014",
+    "game_system": "a5e",
+    "size": "Small",
+    "type": "Beast",
+    "cr": 0.125,
+    "cr_text": "1/8",
+    "ac": 11,
+    "hp": 7,
+    "speed": {
+     "fly": 60,
+     "walk": 10
+    },
+    "abilities": {
+     "str": 6,
+     "dex": 12,
+     "con": 10,
+     "int": 2,
+     "wis": 14,
+     "cha": 4
+    },
+    "environments": [
+     "desert",
+     "forest",
+     "grassland",
+     "hills",
+     "jungle",
+     "mountains",
+     "swamp",
+     "tundra"
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Keen Sight",
+      "text": "The hawk has advantage on Perception checks that rely on sight."
+     },
+     {
+      "kind": "trait",
+      "name": "Pack Tactics",
+      "text": "The hawk has advantage on attack rolls against a creature if at least one of the hawk’s allies is within 5 feet of the creature and not incapacitated."
+     },
+     {
+      "kind": "action",
+      "name": "Beak",
+      "text": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4 + 1) piercing damage."
+     }
+    ]
+   },
+   {
     "id": "boar.o5e-a5e-mm.2014",
     "name": "Boar",
     "source": "o5e-a5e-mm",
@@ -1352,6 +1442,9 @@
       "name": "Tusk",
       "text": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6+1) slashing damage. If the boar moves at least 20 feet straight towards the target before the attack  the attack deals an extra 3 (1d6) slashing damage and the target makes a DC 11 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "forest"
     ]
    },
    {
@@ -1557,6 +1650,11 @@
       "name": "Claws",
       "text": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 9 (2d4+4) slashing damage. If the target is a Medium or smaller creature  it is grappled (escape DC 14). Until this grapple ends  the bear can't attack a different target with its claws."
      }
+    ],
+    "environments": [
+     "forest",
+     "mountains",
+     "theDreaming"
     ]
    },
    {
@@ -1696,6 +1794,10 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 2 (1d4) bludgeoning damage."
      }
+    ],
+    "environments": [
+     "desert",
+     "settlement"
     ]
    },
    {
@@ -1999,6 +2101,9 @@
       "name": "Claws",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 1 slashing damage. If this damage would reduce a Small or larger target to 0 hit points  the target takes no damage from this attack."
      }
+    ],
+    "environments": [
+     "settlement"
     ]
    },
    {
@@ -2113,6 +2218,9 @@
       "name": "Claws",
       "text": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d4+5) slashing damage. If the target is a Medium or smaller creature  it is grappled (escape DC 15). Until this grapple ends  the bear can't attack a different target with its claws."
      }
+    ],
+    "environments": [
+     "caverns"
     ]
    },
    {
@@ -2420,6 +2528,10 @@
       "name": "Constrict",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6+2) bludgeoning damage and the target is grappled (escape DC 14). Until this grapple ends  the target is restrained and the snake can't constrict a different target."
      }
+    ],
+    "environments": [
+     "jungle",
+     "swamp"
     ]
    },
    {
@@ -2532,6 +2644,9 @@
       "name": "Claws",
       "text": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 1 bludgeoning damage. If this damage would reduce a Small or larger target to 0 hit points  the target takes no damage from this attack."
      }
+    ],
+    "environments": [
+     "water"
     ]
    },
    {
@@ -2681,6 +2796,10 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 7 (1d10+2) piercing damage and the target is grappled (escape DC 12). Until this grapple ends  the target is restrained and the crocodile can't bite a different target."
      }
+    ],
+    "environments": [
+     "swamp",
+     "water"
     ]
    },
    {
@@ -3041,6 +3160,11 @@
       "name": "Headbutt",
       "text": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 2 (1d4) piercing damage."
      }
+    ],
+    "environments": [
+     "forest",
+     "grassland",
+     "theDreaming"
     ]
    },
    {
@@ -3278,6 +3402,10 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4 + 2) piercing damage and the target makes a DC 11 Constitution saving throw. On a failure  the target takes 10 (3d6) poison damage and is poisoned for 1 minute. The target is paralyzed while poisoned in this way. The target repeats the saving throw at the end of each of its turns  ending the effect on a success."
      }
+    ],
+    "environments": [
+     "caverns",
+     "ruin"
     ]
    },
    {
@@ -3438,6 +3566,14 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4+3) piercing damage. If the target is a creature  it makes a DC 13 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "forest",
+     "grassland",
+     "hills",
+     "mountains",
+     "theDreaming",
+     "tundra"
     ]
    },
    {
@@ -3487,6 +3623,14 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4+2) piercing damage. Giant rats who dwell in sewers and filth can carry debilitating disease. A creature bitten by a diseased giant rat makes a DC 10 Constitution saving throw or it becomes infected with sewer plague."
      }
+    ],
+    "environments": [
+     "caverns",
+     "forest",
+     "ruin",
+     "settlement",
+     "sewer",
+     "swamp"
     ]
    },
    {
@@ -3652,6 +3796,9 @@
       "name": "Hooves",
       "text": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 3 (1d6) bludgeoning damage."
      }
+    ],
+    "environments": [
+     "settlement"
     ]
    },
    {
@@ -3724,6 +3871,147 @@
     ]
    },
    {
+    "id": "dread-spider.o5e-a5e-mm.2014",
+    "name": "Dread Spider",
+    "source": "o5e-a5e-mm",
+    "source_name": "Monstrous Menagerie",
+    "license": "OGL-1.0a",
+    "edition": "2014",
+    "game_system": "a5e",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 5,
+    "cr_text": "5",
+    "ac": 14,
+    "hp": 90,
+    "speed": {
+     "climb": 45,
+     "walk": 45
+    },
+    "abilities": {
+     "str": 16,
+     "dex": 16,
+     "con": 14,
+     "int": 2,
+     "wis": 10,
+     "cha": 4
+    },
+    "environments": [
+     "caverns",
+     "forest",
+     "jungle",
+     "ruin",
+     "swamp",
+     "theBleakGate",
+     "theDreaming"
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Spider Climb",
+      "text": "The spider can climb even on difficult surfaces and upside down on ceilings."
+     },
+     {
+      "kind": "trait",
+      "name": "Web Sense",
+      "text": "While touching a web, the spider knows the location of other creatures touching that web."
+     },
+     {
+      "kind": "trait",
+      "name": "Web Walker",
+      "text": "The spider ignores movement restrictions imposed by webs."
+     },
+     {
+      "kind": "action",
+      "name": "Bite",
+      "text": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 15 (3d6+4) piercing damage and the target makes a DC 15 Constitution saving throw, taking 30 (6d10) poison damage on a failure. If the poison damage reduces the target to 0 hit points, the target is made stable but poisoned for 1 hour, even if it regains hit points, and it is paralyzed while poisoned in this way."
+     },
+     {
+      "kind": "trait",
+      "name": "Spider Climb",
+      "text": "The spider can climb even on difficult surfaces and upside down on ceilings."
+     },
+     {
+      "kind": "bonus_action",
+      "name": "Web",
+      "text": "Ranged Weapon Attack: One Large or smaller creature. \nHit: The creature is restrained by a web. As an action, a creature can make a DC 15 Strength check, breaking the web on a success. The effect also ends if the web is destroyed. The web is an object with AC 10, 1 hit point, and immunity to all forms of damage except slashing, fire, and force."
+     }
+    ]
+   },
+   {
+    "id": "dread-spider-champion.o5e-a5e-mm.2014",
+    "name": "Dread Spider Champion",
+    "source": "o5e-a5e-mm",
+    "source_name": "Monstrous Menagerie",
+    "license": "OGL-1.0a",
+    "edition": "2014",
+    "game_system": "a5e",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 5,
+    "cr_text": "5",
+    "ac": 16,
+    "hp": 180,
+    "speed": {
+     "climb": 45,
+     "walk": 45
+    },
+    "abilities": {
+     "str": 16,
+     "dex": 16,
+     "con": 14,
+     "int": 2,
+     "wis": 10,
+     "cha": 4
+    },
+    "environments": [
+     "caverns",
+     "forest",
+     "jungle",
+     "ruin",
+     "swamp",
+     "theBleakGate",
+     "theDreaming"
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Spider Climb",
+      "text": "The spider can climb even on difficult surfaces and upside down on ceilings."
+     },
+     {
+      "kind": "trait",
+      "name": "Web Sense",
+      "text": "While touching a web, the spider knows the location of other creatures touching that web."
+     },
+     {
+      "kind": "trait",
+      "name": "Web Walker",
+      "text": "The spider ignores movement restrictions imposed by webs."
+     },
+     {
+      "kind": "action",
+      "name": "Bite",
+      "text": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 23 (3d6+11) piercing damage and the target makes a DC 16 Constitution saving throw, taking 45 (6d10+15) poison damage on a failure. If the poison damage reduces the target to 0 hit points, the target is made stable but poisoned for 1 hour, even if it regains hit points, and it is paralyzed while poisoned in this way."
+     },
+     {
+      "kind": "trait",
+      "name": "Spider Climb",
+      "text": "The spider can climb even on difficult surfaces and upside down on ceilings."
+     },
+     {
+      "kind": "bonus_action",
+      "name": "Web",
+      "text": "Ranged Weapon Attack: One Large or smaller creature. \nHit: The creature is restrained by a web. As an action, a creature can make a DC 16 Strength check, breaking the web on a success. The effect also ends if the web is destroyed. The web is an object with AC 10, 1 hit point, and immunity to all forms of damage except slashing, fire, and force."
+     },
+     {
+      "kind": "trait",
+      "name": "Bloodied Web",
+      "text": "When the spider is first bloodied, its web action recharges."
+     }
+    ]
+   },
+   {
     "id": "drop-bear.o5e-a5e-mm.2014",
     "name": "Drop Bear",
     "source": "o5e-a5e-mm",
@@ -3786,6 +4074,9 @@
       "name": "Claws",
       "text": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d4+5) slashing damage. If the target is a Medium or smaller creature  it is grappled (escape DC 15). Until this grapple ends  the bear can't attack a different target with its claws."
      }
+    ],
+    "environments": [
+     "tundra"
     ]
    },
    {
@@ -3831,6 +4122,10 @@
       "name": "Talons",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 1 slashing damage."
      }
+    ],
+    "environments": [
+     "hills",
+     "mountains"
     ]
    },
    {
@@ -3877,6 +4172,12 @@
       "name": "Stomp",
       "text": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 22 (3d10+6) bludgeoning damage."
      }
+    ],
+    "environments": [
+     "desert",
+     "forest",
+     "grassland",
+     "jungle"
     ]
    },
    {
@@ -3918,6 +4219,10 @@
       "name": "Ram",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6+2) bludgeoning damage. If the target is a creature and the elk moves at least 20 feet straight towards the target before the attack  the target makes a DC 12 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "forest",
+     "tundra"
     ]
    },
    {
@@ -4127,6 +4432,12 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 1 piercing damage plus 3 (1d6) poison damage."
      }
+    ],
+    "environments": [
+     "desert",
+     "jungle",
+     "swamp",
+     "theDreaming"
     ]
    },
    {
@@ -4229,6 +4540,10 @@
       "name": "Jumper",
       "text": "The frog can jump up to 10 feet horizontally and 5 feet vertically without a running start."
      }
+    ],
+    "environments": [
+     "jungle",
+     "swamp"
     ]
    },
    {
@@ -4903,6 +5218,10 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6+1) piercing damage."
      }
+    ],
+    "environments": [
+     "forest",
+     "grassland"
     ]
    },
    {
@@ -4953,6 +5272,9 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6+2) piercing damage."
      }
+    ],
+    "environments": [
+     "caverns"
     ]
    },
    {
@@ -4994,6 +5316,10 @@
       "name": "Tusk",
       "text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 10 (2d6+3) slashing damage. If the boar moves at least 20 feet straight towards the target before the attack  the attack deals an extra 7 (2d6) slashing damage and the target makes a DC 13 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "forest",
+     "theDreaming"
     ]
    },
    {
@@ -5083,6 +5409,10 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 1 piercing damage and the target makes a DC 11 Constitution saving throw  taking 10 (3d6) poison damage on a failure. If the poison damage reduces the target to 0 hit points  it is made stable but poisoned for 1 hour  even if it regains hit points  and it is paralyzed while poisoned in this way."
      }
+    ],
+    "environments": [
+     "caverns",
+     "ruin"
     ]
    },
    {
@@ -5132,6 +5462,10 @@
       "name": "Constrict",
       "text": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6+4) bludgeoning damage and the target is grappled (escape DC 16). Until this grapple ends  the target is restrained and the snake can't constrict a different target."
      }
+    ],
+    "environments": [
+     "jungle",
+     "swamp"
     ]
    },
    {
@@ -5180,6 +5514,9 @@
       "name": "Claw",
       "text": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6+1) bludgeoning damage and the target is grappled (escape DC 11). The crab has two claws and can grapple one creature with each."
      }
+    ],
+    "environments": [
+     "water"
     ]
    },
    {
@@ -5235,6 +5572,10 @@
       "name": "Tail",
       "text": "Melee Weapon Attack: +8 to hit, reach 10 ft., one creature not grappled by the crocodile. Hit: 14 (2d8+5) bludgeoning damage and the target makes a DC 18 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "swamp",
+     "water"
     ]
    },
    {
@@ -5286,6 +5627,11 @@
       "name": "Talons",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d6+2) slashing damage and the target is grappled (escape DC 13). Until this grapple ends  the giant eagle can't attack a different target with its talons."
      }
+    ],
+    "environments": [
+     "hills",
+     "mountains",
+     "theDreaming"
     ]
    },
    {
@@ -5328,6 +5674,10 @@
       "name": "Ram",
       "text": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 11 (2d6+4) bludgeoning damage. If the target is a creature and the elk moves at least 20 feet straight towards the target before the attack  the target makes a DC 14 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "forest",
+     "tundra"
     ]
    },
    {
@@ -5372,6 +5722,9 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +1 to hit, reach 5 ft., one target. Hit: 1 slashing damage."
      }
+    ],
+    "environments": [
+     "caverns"
     ]
    },
    {
@@ -5617,6 +5970,11 @@
       "name": "Vaulting Leap",
       "text": "The frog jumps up to 10 feet horizontally and 5 feet vertically. If its within 5 feet of a creature that it is not grappling at the end of this movement  it may make a bite attack against that creature with advantage."
      }
+    ],
+    "environments": [
+     "jungle",
+     "swamp",
+     "water"
     ]
    },
    {
@@ -5659,6 +6017,10 @@
       "name": "Ram",
       "text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (2d4+3) bludgeoning damage. If the target is a creature and the goat moves at least 20 feet straight towards the target before the attack  the target takes an additional 5 (2d4) bludgeoning damage and makes a DC 13 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "hills",
+     "mountains"
     ]
    },
    {
@@ -5748,6 +6110,51 @@
       "kind": "action",
       "name": "Bite",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 9 (2d6+2) piercing damage. If this damage reduces the target to 0 hit points  the hyena can use its bonus action to move half its Speed and make a second bite attack."
+     }
+    ],
+    "environments": [
+     "desert",
+     "grassland",
+     "ruin",
+     "theBleakGate"
+    ]
+   },
+   {
+    "id": "giant-jackal.o5e-a5e-mm.2014",
+    "name": "Giant Jackal",
+    "source": "o5e-a5e-mm",
+    "source_name": "Monstrous Menagerie",
+    "license": "OGL-1.0a",
+    "edition": "2014",
+    "game_system": "a5e",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 1,
+    "cr_text": "1",
+    "ac": 10,
+    "hp": 34,
+    "speed": {
+     "walk": 50
+    },
+    "abilities": {
+     "str": 14,
+     "dex": 14,
+     "con": 16,
+     "int": 2,
+     "wis": 12,
+     "cha": 6
+    },
+    "environments": [
+     "desert",
+     "grassland",
+     "ruin",
+     "theBleakGate"
+    ],
+    "text_blocks": [
+     {
+      "kind": "action",
+      "name": "Bite",
+      "text": "If this damage reduces the target to 0 hit points, the hyena can use its bonus action to move half its Speed and make a second bite attack."
      }
     ]
    },
@@ -5841,6 +6248,13 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4+2) piercing damage."
      }
+    ],
+    "environments": [
+     "desert",
+     "grassland",
+     "jungle",
+     "ruin",
+     "swamp"
     ]
    },
    {
@@ -6120,6 +6534,9 @@
       "name": "Tentacles",
       "text": "Melee Weapon Attack: +5 to hit, reach 15 ft., one target. Hit: 8 (2d4+3) bludgeoning damage. If the target is a creature  it is grappled (escape DC 13). Until this grapple ends  the target is restrained  and the octopus can't attack a different target with its tentacles."
      }
+    ],
+    "environments": [
+     "water"
     ]
    },
    {
@@ -6175,6 +6592,10 @@
       "name": "Talons",
       "text": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6+1) slashing damage."
      }
+    ],
+    "environments": [
+     "forest",
+     "theDreaming"
     ]
    },
    {
@@ -6215,6 +6636,20 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +5 to hit, reach 10 ft., one target. Hit: 1 piercing damage and the target makes a DC 11 Constitution saving throw  taking 7 (2d6) poison damage on a failure or half damage on a success."
      }
+    ],
+    "environments": [
+     "caverns",
+     "desert",
+     "forest",
+     "grassland",
+     "hills",
+     "jungle",
+     "mountains",
+     "ruin",
+     "sewer",
+     "swamp",
+     "tomb",
+     "water"
     ]
    },
    {
@@ -6324,6 +6759,14 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4+2) piercing damage."
      }
+    ],
+    "environments": [
+     "caverns",
+     "forest",
+     "ruin",
+     "settlement",
+     "sewer",
+     "swamp"
     ]
    },
    {
@@ -6373,6 +6816,10 @@
       "name": "Sting",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8+2) piercing damage and the target makes a DC 12 Constitution saving throw  taking 16 (3d10) poison damage on a failure or half damage on a success."
      }
+    ],
+    "environments": [
+     "desert",
+     "theBleakGate"
     ]
    },
    {
@@ -6414,6 +6861,10 @@
       "name": "Ram",
       "text": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 6 (2d4+1) bludgeoning damage. If the seahorse moves at least 20 feet straight towards the target before the attack  the attack deals an extra 5 (2d4) bludgeoning damage and the target makes a DC 11 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "planeOfWater",
+     "water"
     ]
    },
    {
@@ -6466,6 +6917,10 @@
       "name": "Tail",
       "text": "Melee Weapon Attack: +8 to hit, reach 10 ft., one target. Hit: 15 (3d6+5) bludgeoning damage  and the shark can swim 20 feet without provoking opportunity attacks."
      }
+    ],
+    "environments": [
+     "planeOfWater",
+     "water"
     ]
    },
    {
@@ -6595,6 +7050,15 @@
       "name": "Web",
       "text": "Ranged Weapon Attack: +5 to hit, range 20/60 feet., one Large or smaller creature. Hit: The creature is restrained by a web. As an action, a creature can make a DC 12 Strength check, breaking the web on a success. The effect also ends if the web is destroyed. The web is an object with AC 10, 1 hit point, and immunity to all forms of damage except slashing, fire, and force."
      }
+    ],
+    "environments": [
+     "caverns",
+     "forest",
+     "jungle",
+     "ruin",
+     "swamp",
+     "theBleakGate",
+     "theDreaming"
     ]
    },
    {
@@ -6650,6 +7114,11 @@
       "name": "Vaulting Leap",
       "text": "The toad jumps up to 20 feet horizontally and 10 feet vertically. If its within 5 feet of a creature that it is not grappling at the end of this movement  it can make a bite attack against that creature with advantage."
      }
+    ],
+    "environments": [
+     "jungle",
+     "swamp",
+     "water"
     ]
    },
    {
@@ -6761,6 +7230,9 @@
       "name": "Talons",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8+2) slashing damage."
      }
+    ],
+    "environments": [
+     "desert"
     ]
    },
    {
@@ -6859,6 +7331,11 @@
       "name": "Sting",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6+2) piercing damage and the target makes a DC 11 Constitution saving throw  taking 7 (2d6) poison damage on a failure or half damage on a success. If the poison damage reduces the target to 0 hit points  the target is made stable but poisoned for 1 hour  even if it regains hit points  and it is paralyzed while poisoned in this way."
      }
+    ],
+    "environments": [
+     "forest",
+     "grassland",
+     "hills"
     ]
    },
    {
@@ -6982,6 +7459,10 @@
       "name": "Grab",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: The target is grappled (escape DC 12)."
      }
+    ],
+    "environments": [
+     "forest",
+     "theDreaming"
     ]
    },
    {
@@ -7042,6 +7523,12 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4+1) piercing damage and the target makes a DC 11 Constitution saving throw  taking 5 (2d4) poison damage on a failure or half damage on a success. If the poison damage reduces the target to 0 hit points  the target is made stable but poisoned for 1 hour  even if it regains hit points  and it is paralyzed while poisoned in this way."
      }
+    ],
+    "environments": [
+     "desert",
+     "grassland",
+     "ruin",
+     "theDreaming"
     ]
    },
    {
@@ -7235,6 +7722,11 @@
       "name": "Ram",
       "text": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 2 (1d4) bludgeoning damage. If the target is a creature and the goat moves at least 20 feet straight towards the target before the attack  the target takes an extra 2 (1d4) bludgeoning damage and makes a DC 10 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "hills",
+     "mountains",
+     "settlement"
     ]
    },
    {
@@ -7569,6 +8061,12 @@
       "name": "Talons",
       "text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 1 slashing damage."
      }
+    ],
+    "environments": [
+     "forest",
+     "grassland",
+     "mountains",
+     "settlement"
     ]
    },
    {
@@ -7872,6 +8370,9 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 11 (2d6+4) piercing damage. On a hit  the shark can use a bonus action to make a second bite attack."
      }
+    ],
+    "environments": [
+     "water"
     ]
    },
    {
@@ -7914,6 +8415,12 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 2 (1d4) piercing damage. If this damage reduces the target to 0 hit points  the hyena can use its bonus action to move half its Speed and make a second bite attack."
      }
+    ],
+    "environments": [
+     "desert",
+     "grassland",
+     "ruin",
+     "theBleakGate"
     ]
    },
    {
@@ -8163,6 +8670,12 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 1 piercing damage."
      }
+    ],
+    "environments": [
+     "desert",
+     "grassland",
+     "ruin",
+     "theBleakGate"
     ]
    },
    {
@@ -8239,6 +8752,9 @@
       "name": "Uncanny Dodge",
       "text": "When an attacker the jackalope can see hits it with an attack, the jackalope halves the attacks damage against it."
      }
+    ],
+    "environments": [
+     "grassland"
     ]
    },
    {
@@ -8351,6 +8867,9 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 14 (3d6+4) piercing damage. If the target is a creature  it is grappled (escape DC 14). Until this grapple ends  the whale can't bite another target and it has advantage on bite attacks against the creature it is grappling."
      }
+    ],
+    "environments": [
+     "water"
     ]
    },
    {
@@ -8728,6 +9247,11 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (1d10+3) piercing damage."
      }
+    ],
+    "environments": [
+     "desert",
+     "forest",
+     "grassland"
     ]
    },
    {
@@ -8768,6 +9292,13 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +0 to hit, reach 5 ft., one target. Hit: 1 piercing damage. If this damage would reduce a Small or larger target to 0 hit points  the target takes no damage from this attack."
      }
+    ],
+    "environments": [
+     "desert",
+     "grassland",
+     "jungle",
+     "ruin",
+     "swamp"
     ]
    },
    {
@@ -8876,6 +9407,9 @@
       "name": "Trunk Fling",
       "text": "Melee Weapon Attack: +8 to hit, reach 5 ft., one target. Hit: 10 (1d6+7) bludgeoning damage. If the target is a Large or smaller creature, it is pushed 10 feet away from the mammoth and knocked prone."
      }
+    ],
+    "environments": [
+     "tundra"
     ]
    },
    {
@@ -8994,6 +9528,9 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4+1) piercing damage. If the target is a creature  it makes a DC 11 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "settlement"
     ]
    },
    {
@@ -9367,6 +9904,10 @@
       "name": "Hooves",
       "text": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 3 (1d4+1) bludgeoning damage."
      }
+    ],
+    "environments": [
+     "grassland",
+     "settlement"
     ]
    },
    {
@@ -9912,6 +10453,9 @@
       "name": "Tentacles",
       "text": "Melee Weapon Attack: +4 to hit, reach 15 ft., one target. Hit: 1 bludgeoning damage. If the target is a creature  it is grappled (escape DC 10). Until this grapple ends  the target is restrained  and the octopus can't attack a different target with its tentacles."
      }
+    ],
+    "environments": [
+     "water"
     ]
    },
    {
@@ -9966,6 +10510,9 @@
       "name": "Talons",
       "text": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 1 slashing damage. If this damage would reduce a Small or larger target to 0 hit points  the target takes no damage from this attack."
      }
+    ],
+    "environments": [
+     "forest"
     ]
    },
    {
@@ -10025,6 +10572,10 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 4 (1d4+2) piercing damage."
      }
+    ],
+    "environments": [
+     "forest",
+     "jungle"
     ]
    },
    {
@@ -10119,6 +10670,20 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 1 piercing damage and the target makes a DC 10 Constitution saving throw  taking 5 (2d4) poison damage on a failure or half damage on a success."
      }
+    ],
+    "environments": [
+     "caverns",
+     "desert",
+     "forest",
+     "grassland",
+     "hills",
+     "jungle",
+     "mountains",
+     "ruin",
+     "sewer",
+     "swamp",
+     "tomb",
+     "water"
     ]
    },
    {
@@ -10174,6 +10739,9 @@
       "name": "Claws",
       "text": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 7 (1d4+5) slashing damage. If the target is a Medium or smaller creature  it is grappled (escape DC 15). Until this grapple ends  the bear can't attack a different target with its claws."
      }
+    ],
+    "environments": [
+     "tundra"
     ]
    },
    {
@@ -10210,6 +10778,10 @@
       "name": "Hooves",
       "text": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 2 (1d4) bludgeoning damage."
      }
+    ],
+    "environments": [
+     "mountains",
+     "settlement"
     ]
    },
    {
@@ -10371,6 +10943,12 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 5 (1d8 + 1) piercing damage."
      }
+    ],
+    "environments": [
+     "grassland",
+     "jungle",
+     "mountains",
+     "swamp"
     ]
    },
    {
@@ -10476,6 +11054,10 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 1 piercing damage. On a hit  the quipper can use a bonus action to make a second bite attack."
      }
+    ],
+    "environments": [
+     "sewer",
+     "water"
     ]
    },
    {
@@ -10581,6 +11163,12 @@
       "name": "Claw",
       "text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 8 (1d10 + 3) slashing damage. If the target is a Medium or smaller creature  it makes a DC 13 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "grassland",
+     "jungle",
+     "mountains",
+     "swamp"
     ]
    },
    {
@@ -10625,6 +11213,14 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +1 to hit, reach 5 ft., one target. Hit: 1 piercing damage."
      }
+    ],
+    "environments": [
+     "caverns",
+     "forest",
+     "ruin",
+     "settlement",
+     "sewer",
+     "swamp"
     ]
    },
    {
@@ -10670,6 +11266,10 @@
       "name": "Beak",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 1 piercing damage. If this damage would reduce a Small or larger target to 0 hit points  the target takes no damage from this attack."
      }
+    ],
+    "environments": [
+     "forest",
+     "swamp"
     ]
    },
    {
@@ -10882,6 +11482,9 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 6 (1d8+2) piercing damage."
      }
+    ],
+    "environments": [
+     "water"
     ]
    },
    {
@@ -10975,6 +11578,10 @@
       "name": "Gore",
       "text": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 14 (2d8+5) bludgeoning damage. If the rhinoceros moves at least 20 feet straight towards the target before the attack  the attack deals an extra 4 (1d8) bludgeoning damage and the target makes a DC 15 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "desert",
+     "grassland"
     ]
    },
    {
@@ -11011,6 +11618,9 @@
       "name": "Hooves",
       "text": "Melee Weapon Attack: +3 to hit, reach 5 ft., one target. Hit: 4 (1d6+1) bludgeoning damage"
      }
+    ],
+    "environments": [
+     "settlement"
     ]
    },
    {
@@ -11179,6 +11789,12 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +7 to hit, reach 5 ft., one target. Hit: 12 (2d6+5) piercing damage."
      }
+    ],
+    "environments": [
+     "forest",
+     "jungle",
+     "mountains",
+     "tundra"
     ]
    },
    {
@@ -11354,6 +11970,10 @@
       "name": "Sting",
       "text": "Melee Weapon Attack: +2 to hit, reach 5 ft., one target. Hit: 1 piercing damage and the target makes a DC 9 Constitution save  taking 4 (1d8) poison damage on a failure or half damage on a success."
      }
+    ],
+    "environments": [
+     "desert",
+     "grassland"
     ]
    },
    {
@@ -11390,6 +12010,9 @@
       "name": "Water Breathing",
       "text": "The seahorse breathes only water."
      }
+    ],
+    "environments": [
+     "water"
     ]
    },
    {
@@ -11857,6 +12480,10 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 1 piercing damage and the target makes a DC 9 Constitution saving throw  taking 2 (1d4) poison damage on a failure."
      }
+    ],
+    "environments": [
+     "caverns",
+     "ruin"
     ]
    },
    {
@@ -11999,6 +12626,12 @@
       "name": "Tail",
       "text": "Melee Weapon Attack: +6 to hit, reach 10 ft., one target. Hit: 17 (3d8 + 4) piercing damage. If the target is a Large or smaller creature  it makes a DC 14 Strength saving throw. On a failure  it is knocked prone."
      }
+    ],
+    "environments": [
+     "grassland",
+     "jungle",
+     "mountains",
+     "swamp"
     ]
    },
    {
@@ -12044,6 +12677,12 @@
       "name": "Blood Drain",
       "text": "The stirge drains blood from the creature it is attached to. The creature loses 4 (1d8) hit points. After the stirge has drained 8 hit points  it detaches itself and can't use Blood Drain again until it finishes a rest."
      }
+    ],
+    "environments": [
+     "caverns",
+     "desert",
+     "hills",
+     "swamp"
     ]
    },
    {
@@ -12412,6 +13051,95 @@
       "name": "Bites",
       "text": "Melee Weapon Attack: +4 to hit, reach 0 ft., one target. Hit: 7 (2d6) piercing damage  or 3 (1d6) piercing damage if the swarm is bloodied."
      }
+    ],
+    "environments": [
+     "caverns",
+     "mountains",
+     "theBleakGate",
+     "tomb"
+    ]
+   },
+   {
+    "id": "swarm-of-beetles.o5e-a5e-mm.2014",
+    "name": "Swarm of Beetles",
+    "source": "o5e-a5e-mm",
+    "source_name": "Monstrous Menagerie",
+    "license": "OGL-1.0a",
+    "edition": "2014",
+    "game_system": "a5e",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.5,
+    "cr_text": "1/2",
+    "ac": 12,
+    "hp": 22,
+    "speed": {
+     "burrow": 5,
+     "climb": 20,
+     "walk": 20
+    },
+    "abilities": {
+     "str": 2,
+     "dex": 14,
+     "con": 10,
+     "int": 1,
+     "wis": 6,
+     "cha": 4
+    },
+    "resistances": "bludgeoning, piercing, slashing",
+    "condition_immunities": "charmed, frightened, grappled, paralyzed, petrified, prone, restrained, stunned, unconscious",
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Swarm",
+      "text": "The swarm can occupy another creature’s space and move through any opening large enough for a Tiny creature. It can’t gain hit points or temporary hit points."
+     },
+     {
+      "kind": "action",
+      "name": "Bite",
+      "text": "_Melee Weapon Attack:_ +4 to hit, reach 0 ft., one target. _Hit:_ 11 (2d10) piercing damage, or 5 (1d10) piercing damage if the swarm is bloodied."
+     }
+    ]
+   },
+   {
+    "id": "swarm-of-centipedes.o5e-a5e-mm.2014",
+    "name": "Swarm of Centipedes",
+    "source": "o5e-a5e-mm",
+    "source_name": "Monstrous Menagerie",
+    "license": "OGL-1.0a",
+    "edition": "2014",
+    "game_system": "a5e",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.5,
+    "cr_text": "1/2",
+    "ac": 12,
+    "hp": 22,
+    "speed": {
+     "climb": 20,
+     "walk": 20
+    },
+    "abilities": {
+     "str": 2,
+     "dex": 14,
+     "con": 10,
+     "int": 1,
+     "wis": 6,
+     "cha": 4
+    },
+    "resistances": "bludgeoning, piercing, slashing",
+    "condition_immunities": "charmed, frightened, grappled, paralyzed, petrified, prone, restrained, stunned, unconscious",
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Swarm",
+      "text": "The swarm can occupy another creature’s space and move through any opening large enough for a Tiny creature. It can’t gain hit points or temporary hit points."
+     },
+     {
+      "kind": "action",
+      "name": "Venom",
+      "text": "Melee Weapon Attack: +4 to hit, reach 0 ft., one target. _Hit:_ 5 (2d4) piercing damage plus 7 (2d6) poison damage, or 2 (1d4) piercing damage plus 3 (1d6) poison damage if the swarm is bloodied."
+     }
     ]
    },
    {
@@ -12574,6 +13302,10 @@
       "name": "Venom",
       "text": "Melee Weapon Attack: +4 to hit, reach 0 ft., one target. Hit: 5 (2d4) piercing damage plus 7 (2d6) poison damage  or 2 (1d4) piercing damage plus 3 (1d6) poison damage if the swarm is bloodied."
      }
+    ],
+    "environments": [
+     "jungle",
+     "swamp"
     ]
    },
    {
@@ -12691,6 +13423,20 @@
       "name": "Bites",
       "text": "Melee Weapon Attack: +6 to hit, reach 0 ft., one target. Hit: 7 (2d6) piercing damage plus 14 (4d6) poison damage  or 3 (1d6) poison damage plus 7 (2d6) poison damage if the swarm is bloodied."
      }
+    ],
+    "environments": [
+     "caverns",
+     "desert",
+     "forest",
+     "grassland",
+     "hills",
+     "jungle",
+     "mountains",
+     "ruin",
+     "sewer",
+     "swamp",
+     "tomb",
+     "water"
     ]
    },
    {
@@ -12800,6 +13546,10 @@
       "name": "Bites",
       "text": "Melee Weapon Attack: +5 to hit, reach 0 ft., one target. Hit: 10 (4d4) piercing damage  or 5 (2d4) piercing damage if the swarm is bloodied. On a hit  the swarm can use a bonus action to make a second bites attack."
      }
+    ],
+    "environments": [
+     "sewer",
+     "water"
     ]
    },
    {
@@ -12851,6 +13601,14 @@
       "name": "Bites",
       "text": "Melee Weapon Attack: +2 to hit, reach 0 ft., one target. Hit: 7 (2d6) piercing damage  or 3 (1d6) piercing damage if the swarm is bloodied."
      }
+    ],
+    "environments": [
+     "caverns",
+     "forest",
+     "ruin",
+     "settlement",
+     "sewer",
+     "swamp"
     ]
    },
    {
@@ -12897,6 +13655,181 @@
       "kind": "action",
       "name": "Beaks",
       "text": "Melee Weapon Attack: +4 to hit, reach 0 ft., one target. Hit: 7 (2d6) piercing damage  or 3 (1d6) piercing damage if the swarm is bloodied."
+     }
+    ],
+    "environments": [
+     "forest"
+    ]
+   },
+   {
+    "id": "swarm-of-sickle-bats.o5e-a5e-mm.2014",
+    "name": "Swarm of Sickle Bats",
+    "source": "o5e-a5e-mm",
+    "source_name": "Monstrous Menagerie",
+    "license": "OGL-1.0a",
+    "edition": "2014",
+    "game_system": "a5e",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 0.5,
+    "cr_text": "1/2",
+    "ac": 12,
+    "hp": 18,
+    "speed": {
+     "fly": 30,
+     "walk": 5
+    },
+    "abilities": {
+     "str": 4,
+     "dex": 14,
+     "con": 10,
+     "int": 2,
+     "wis": 12,
+     "cha": 4
+    },
+    "resistances": "bludgeoning, piercing, slashing",
+    "condition_immunities": "charmed, frightened, grappled, paralyzed, petrified, prone, restrained, stunned, unconscious",
+    "environments": [
+     "caverns",
+     "mountains",
+     "underland"
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Keen Hearing",
+      "text": "The swarm has advantage on Perception checks that rely on hearing."
+     },
+     {
+      "kind": "trait",
+      "name": "Swarm",
+      "text": "The swarm can occupy another creature&rsquo;s space and move through any opening large enough for a Tiny creature. It can&rsquo;t gain hit points or temporary hit points.\nIt becomes Medium when blooded"
+     },
+     {
+      "kind": "action",
+      "name": "Bite",
+      "text": "_Melee Weapon Attack:_ +4 to hit, reach 0 ft., one target. _Hit:_ 7 (2d6) piercing damage, or 3 (1d6) piercing damage if the swarm is bloodied."
+     },
+     {
+      "kind": "action",
+      "name": "Slicing Flurry",
+      "text": "Each creature sharing a space with the swarm makes a Dexterity saving throw, taking slashing damage (or reduced slashing damage if the swarm is bloodied) on a failure, or half as much on a success. Creatures can gain advantage on this saving throw by choosing to fall prone ."
+     },
+     {
+      "kind": "trait",
+      "name": "Echolocation",
+      "text": "The swarm can’t use blindsight while deafened."
+     }
+    ]
+   },
+   {
+    "id": "swarm-of-spiders.o5e-a5e-mm.2014",
+    "name": "Swarm of Spiders",
+    "source": "o5e-a5e-mm",
+    "source_name": "Monstrous Menagerie",
+    "license": "OGL-1.0a",
+    "edition": "2014",
+    "game_system": "a5e",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.5,
+    "cr_text": "1/2",
+    "ac": 12,
+    "hp": 22,
+    "speed": {
+     "climb": 20,
+     "walk": 20
+    },
+    "abilities": {
+     "str": 2,
+     "dex": 14,
+     "con": 10,
+     "int": 1,
+     "wis": 6,
+     "cha": 4
+    },
+    "resistances": "bludgeoning, piercing, slashing",
+    "condition_immunities": "charmed, frightened, grappled, paralyzed, petrified, prone, restrained, stunned, unconscious",
+    "environments": [
+     "caverns",
+     "ruin"
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Swarm",
+      "text": "The swarm can occupy another creature’s space and move through any opening large enough for a Tiny creature. It can’t gain hit points or temporary hit points."
+     },
+     {
+      "kind": "action",
+      "name": "Bite",
+      "text": "_Melee Weapon Attack:_ +4 to hit, reach 0 ft., one target. _Hit:_ 11 (2d10) piercing damage, or 5 (1d10) piercing damage if the swarm is bloodied."
+     },
+     {
+      "kind": "action",
+      "name": "Venom",
+      "text": "Melee Weapon Attack: +4 to hit, reach 0 ft., one target. _Hit:_ 5 (2d4) piercing damage plus 7 (2d6) poison damage, or 2 (1d4) piercing damage plus 3 (1d6) poison damage if the swarm is bloodied."
+     },
+     {
+      "kind": "trait",
+      "name": "Spider Climb",
+      "text": "The swarm can climb even on difficult surfaces and upside down on ceilings."
+     },
+     {
+      "kind": "trait",
+      "name": "Web Sense",
+      "text": "While touching a web, the swarm knows the location of any other creature touching that same web."
+     },
+     {
+      "kind": "trait",
+      "name": "Web Walker",
+      "text": "The swarm ignores movement restrictions caused by webs."
+     }
+    ]
+   },
+   {
+    "id": "swarm-of-wasps.o5e-a5e-mm.2014",
+    "name": "Swarm of Wasps",
+    "source": "o5e-a5e-mm",
+    "source_name": "Monstrous Menagerie",
+    "license": "OGL-1.0a",
+    "edition": "2014",
+    "game_system": "a5e",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.5,
+    "cr_text": "1/2",
+    "ac": 12,
+    "hp": 22,
+    "speed": {
+     "fly": 30,
+     "walk": 20
+    },
+    "abilities": {
+     "str": 2,
+     "dex": 14,
+     "con": 10,
+     "int": 1,
+     "wis": 6,
+     "cha": 4
+    },
+    "resistances": "bludgeoning, piercing, slashing",
+    "condition_immunities": "charmed, frightened, grappled, paralyzed, petrified, prone, restrained, stunned, unconscious",
+    "environments": [
+     "forest",
+     "grassland",
+     "hills"
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Swarm",
+      "text": "The swarm can occupy another creature’s space and move through any opening large enough for a Tiny creature. It can’t gain hit points or temporary hit points."
+     },
+     {
+      "kind": "action",
+      "name": "Venom",
+      "text": "Melee Weapon Attack: +4 to hit, reach 0 ft., one target. _Hit:_ 5 (2d4) piercing damage plus 7 (2d6) poison damage, or 2 (1d4) piercing damage plus 3 (1d6) poison damage if the swarm is bloodied."
      }
     ]
    },
@@ -12956,6 +13889,50 @@
       "kind": "action",
       "name": "Pilfering Bites",
       "text": "Melee Weapon Attack: +5 to hit, reach 0 ft., one creature in the swarm's space. Hit: 28 (8d6) piercing damage, or 14 (4d6) piercing damage if the swarm has half of its hp or fewer, and the target must succeed on a DC 13 Dexterity saving throw or lose one item it is wearing or carrying to the swarm, provided the item weighs no more than 10 pounds, isn't a weapon, and isn't wrapped around or firmly attached to the target, such as a shirt or armor."
+     }
+    ]
+   },
+   {
+    "id": "swarm-of-woodland-creatures.o5e-a5e-mm.2014",
+    "name": "Swarm of Woodland Creatures",
+    "source": "o5e-a5e-mm",
+    "source_name": "Monstrous Menagerie",
+    "license": "OGL-1.0a",
+    "edition": "2014",
+    "game_system": "a5e",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 11,
+    "hp": 17,
+    "speed": {
+     "walk": 30
+    },
+    "abilities": {
+     "str": 10,
+     "dex": 12,
+     "con": 8,
+     "int": 2,
+     "wis": 10,
+     "cha": 4
+    },
+    "resistances": "bludgeoning, piercing, slashing",
+    "condition_immunities": "charmed, frightened, grappled, paralyzed, petrified, prone, restrained, stunned",
+    "environments": [
+     "forest",
+     "grassland"
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Keen Smell",
+      "text": "The creature has advantage on Perception checks that rely on smell."
+     },
+     {
+      "kind": "trait",
+      "name": "Swarm",
+      "text": "The swarm can occupy another creature’s space and move through any opening large enough for a Tiny creature.\nIt can’t gain hit points or temporary hit points."
      }
     ]
    },
@@ -13123,6 +14100,11 @@
       "name": "Claws",
       "text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 7 (1d8+3) slashing damage. If the tiger moves at least 20 feet straight towards the target before the attack  the target makes a DC 13 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "forest",
+     "grassland",
+     "jungle"
     ]
    },
    {
@@ -13164,6 +14146,12 @@
       "name": "Trample",
       "text": "The triceratops moves up to its speed in a straight line. It can move through the spaces of Large and smaller creatures. Each of these creatures makes a DC 14 Dexterity saving throw  taking 21 (3d10 + 5) bludgeoning damage on a failure."
      }
+    ],
+    "environments": [
+     "grassland",
+     "jungle",
+     "mountains",
+     "swamp"
     ]
    },
    {
@@ -13214,6 +14202,9 @@
       "name": "Retreat",
       "text": "When the vulture would be hit by a melee attack, the vulture can move 5 feet away from the attacker. If this moves the vulture out of the attackers reach, the attacker has disadvantage on its attack."
      }
+    ],
+    "environments": [
+     "desert"
     ]
    },
    {
@@ -13362,6 +14353,9 @@
       "name": "Hooves",
       "text": "Melee Weapon Attack: +6 to hit, reach 5 ft., one target. Hit: 7 (1d6+4) bludgeoning damage. If the horse moves at least 20 feet straight towards the target before the attack  the target makes a DC 14 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "settlement"
     ]
    },
    {
@@ -13410,6 +14404,9 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +5 to hit, reach 5 ft., one target. Hit: 1 piercing damage. If this damage would reduce a Small or larger target to 0 hit points  the target takes no damage from this attack."
      }
+    ],
+    "environments": [
+     "forest"
     ]
    },
    {
@@ -13629,6 +14626,14 @@
       "name": "Bite",
       "text": "Melee Weapon Attack: +4 to hit, reach 5 ft., one target. Hit: 5 (1d6+2) piercing damage. If the target is a creature  it makes a DC 12 Strength saving throw  falling prone on a failure."
      }
+    ],
+    "environments": [
+     "forest",
+     "grassland",
+     "hills",
+     "mountains",
+     "theDreaming",
+     "tundra"
     ]
    },
    {

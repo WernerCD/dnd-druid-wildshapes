@@ -1,5 +1,5 @@
 {
- "generated": "by dnd-superset tools/export_site.py lic at b0781d15 on 2026-12-05 -- do not edit by hand; re-export from the superset",
+ "generated": "by dnd-superset tools/export_site.py lic at f851c849 on 2026-12-07 -- do not edit by hand; re-export from the superset",
  "class": "third",
  "license": "CC-BY-4.0",
  "notice": "Licensed under CC BY 4.0, or the ORC License where a book's line carries the ORC notice (Black Flag SRD); credit each book below.",
@@ -11,7 +11,7 @@
    "url": "https://koboldpress.com/black-flag-reference-document/"
   }
  ],
- "count": 92,
+ "count": 140,
  "records": {
   "beast": [
    {
@@ -359,6 +359,9 @@
       "name": "Bite",
       "text": "_Melee Weapon Attack:_ +3 to hit, reach 5 ft., one creature. _Hit:_ 3 (1d4+1) piercing damage."
      }
+    ],
+    "senses": [
+     "Keensense 60 ft."
     ]
    },
    {
@@ -680,6 +683,86 @@
     ]
    },
    {
+    "id": "black-bear.o5e-bfrd.2014",
+    "name": "Black Bear",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.5,
+    "cr_text": "1/2",
+    "ac": 11,
+    "hp": 25,
+    "speed": {
+     "walk": 40,
+     "climb": 30
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Heightened Smell",
+      "text": "The black bear’s Perception is when perceiving by smell."
+     },
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The bear makes one Bite attack and one Claws attack."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended."
+     },
+     {
+      "kind": "trait",
+      "name": "Claws",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "blood-hawk.o5e-bfrd.2014",
+    "name": "Blood Hawk",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Small",
+    "type": "Beast",
+    "cr": 0.125,
+    "cr_text": "1/8",
+    "ac": 12,
+    "hp": 8,
+    "speed": {
+     "walk": 10,
+     "fly": 60
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Heightened Sight",
+      "text": "The blood hawk’s Perception is when perceiving by sight."
+     },
+     {
+      "kind": "trait",
+      "name": "Evasive Flight",
+      "text": "The hawk takes the &Reference[Disengage]{Disengage} or &Reference[Dodge]{Dodge} action. It can use this bonus action only while flying."
+     },
+     {
+      "kind": "action",
+      "name": "Pack Tactics",
+      "text": "The blood hawk has advantage on attack rolls against a creature if at least one of its allies is within 5 feet of the target and the ally isn’t incapacitated."
+     },
+     {
+      "kind": "trait",
+      "name": "Beak",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
     "id": "boar.o5e-bfrd.2014",
     "name": "Boar",
     "source": "o5e-bfrd",
@@ -800,6 +883,46 @@
     ]
    },
    {
+    "id": "brown-bear.o5e-bfrd.2014",
+    "name": "Brown Bear",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 1,
+    "cr_text": "1",
+    "ac": 11,
+    "hp": 44,
+    "speed": {
+     "walk": 40,
+     "climb": 30
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Heightened Smell",
+      "text": "The brown bear’s Perception is when perceiving by smell."
+     },
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The brown bear makes one Bite attack and one Claws attack. If both attacks hit one creature, the target is &Reference[grappled]{grappled} (escape DC 14). The bear can grapple only one creature at a time."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended."
+     },
+     {
+      "kind": "trait",
+      "name": "Claws",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
     "id": "camel.o5e-bfrd.2014",
     "name": "Camel",
     "source": "o5e-bfrd",
@@ -913,6 +1036,44 @@
     ]
    },
    {
+    "id": "constrictor-snake.o5e-bfrd.2014",
+    "name": "Constrictor Snake",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 12,
+    "hp": 15,
+    "speed": {
+     "walk": 30,
+     "swim": 30
+    },
+    "senses": [
+     "Keensense 10 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Crush",
+      "text": "One creature grappled by the snake must succeed on a format=long or take average damage and begin suffocating. The creature continues suffocating until the grapple ends."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended."
+     },
+     {
+      "kind": "trait",
+      "name": "Constrict",
+      "text": "extended. extended, and the target is &Reference[grappled]{grappled} (escape DC 12), if it is a Large or smaller creature. Until this grapple ends, the creature is &Reference[restrained]{restrained}, and the snake can’t Constrict another target."
+     }
+    ]
+   },
+   {
     "id": "crab.o5e-bfrd.2014",
     "name": "Crab",
     "source": "o5e-bfrd",
@@ -963,6 +1124,9 @@
       "name": "Claw",
       "text": "_Melee Weapon Attack:_ +2 to hit, reach 5 ft., one creature. _Hit:_ 2 (1d4) bludgeoning damage, and the crab attaches to the target. While attached, the crab can't attack, and at the start of each of the crab's turns, the target takes 2 (1d4) bludgeoning damage. The attached crab moves with the target whenever the target moves, requiring none of the crab's movement. It can detach itself by spending 5 feet of its movement on its turn. A creature, including the target, can use its action to detach the crab."
      }
+    ],
+    "senses": [
+     "Keensense 30 ft."
     ]
    },
    {
@@ -1194,6 +1358,74 @@
       "kind": "bonus_action",
       "name": "Skittish",
       "text": "The deer takes the Dash or Disengage action."
+     }
+    ]
+   },
+   {
+    "id": "dire-wolf.o5e-bfrd.2014",
+    "name": "Dire Wolf",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 1,
+    "cr_text": "1",
+    "ac": 14,
+    "hp": 40,
+    "speed": {
+     "walk": 50
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Heightened Hearing and Smell",
+      "text": "The dire wolf’s Perception is while perceiving by hearing or smell."
+     },
+     {
+      "kind": "trait",
+      "name": "Hungry Growl",
+      "text": "The wolf stares down and growls at one creature it can see within 30 feet of it. The target must succeed on a format=long or be &Reference[frightened]{frightened} until the end of its next turn. The wolf has advantage on the next attack roll it makes against the frightened creature."
+     },
+     {
+      "kind": "action",
+      "name": "Pack Tactics",
+      "text": "The dire wolf has advantage on attack rolls against a creature if at least one of its allies is within 5 feet of the target and the ally isn’t incapacitated."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended. If the target is a creature, it must succeed on a str 13 format=long or be knocked &Reference[prone]{prone}."
+     }
+    ]
+   },
+   {
+    "id": "draft-horse.o5e-bfrd.2014",
+    "name": "Draft Horse",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 0,
+    "cr_text": "0",
+    "ac": 10,
+    "hp": 15,
+    "speed": {
+     "walk": 40
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Draft Animal",
+      "text": "The draft horse can push, drag, or lift weight in pounds equal to three times its carrying capacity."
+     },
+     {
+      "kind": "trait",
+      "name": "Hooves",
+      "text": "extended. extended."
      }
     ]
    },
@@ -1505,6 +1737,45 @@
     ]
    },
    {
+    "id": "flying-snake.o5e-bfrd.2014",
+    "name": "Flying Snake",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Tiny",
+    "type": "Beast",
+    "cr": 0.125,
+    "cr_text": "1/8",
+    "ac": 11,
+    "hp": 10,
+    "speed": {
+     "walk": 30,
+     "fly": 60,
+     "swim": 30
+    },
+    "senses": [
+     "Keensense 10 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "action",
+      "name": "Flyby",
+      "text": "The flying snake doesn’t provoke opportunity attacks when it flies out of an enemy’s reach."
+     },
+     {
+      "kind": "action",
+      "name": "Reflexive Escape",
+      "text": "When a creature the snake can see attacks it, the snake can move up to 5 feet. If this movement puts the snake out of reach of the attack, the attack misses."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended, and the target must succeed on a con 11 format=long or take 2d4 poison average damage."
+     }
+    ]
+   },
+   {
     "id": "frog.o5e-bfrd.2014",
     "name": "Frog",
     "source": "o5e-bfrd",
@@ -1702,6 +1973,1188 @@
       "kind": "action",
       "name": "Swallow",
       "text": "The frog makes one Bite attack against a Medium or smaller target it is grappling. If the attack hits, the target is swallowed, and the grapple ends. The swallowed target is blinded and restrained, it has total cover against attacks and other effects outside the frog, and it takes 7 (2d6) acid damage at the start of each of the frog's turns. The frog can have only one target swallowed at a time. If the frog takes any damage from the swallowed creature, the frog must succeed on a DC 11 CON save at the end of that turn or regurgitate the creature, which falls prone in a space within 5 feet of the frog. If the frog dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 5 feet of movement, exiting prone."
+     }
+    ]
+   },
+   {
+    "id": "giant-badger.o5e-bfrd.2014",
+    "name": "Giant Badger",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 10,
+    "hp": 15,
+    "speed": {
+     "walk": 30,
+     "burrow": 15
+    },
+    "senses": [
+     "Darkvision 30 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "action",
+      "name": "Grumpy",
+      "text": "When in combat, the badger attacks the creature that most recently dealt damage to it, provided that creature is within range or moving to it doesn’t cause the badger to provoke opportunity attacks. The badger otherwise attacks the nearest hostile creature."
+     },
+     {
+      "kind": "trait",
+      "name": "Heightened Smell",
+      "text": "The giant badger’s Perception is when perceiving by smell."
+     },
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The badger makes one Bite attack and one Claws attack."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended."
+     },
+     {
+      "kind": "trait",
+      "name": "Claw",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "giant-bat.o5e-bfrd.2014",
+    "name": "Giant Bat",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 12,
+    "hp": 15,
+    "speed": {
+     "walk": 10,
+     "fly": 60
+    },
+    "senses": [
+     "Keensense 60 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Echolocation",
+      "text": "The giant bat can’t use its keensense while deafened."
+     },
+     {
+      "kind": "trait",
+      "name": "Heightened Hearing",
+      "text": "The giant bat’s Perception is while perceiving by hearing."
+     },
+     {
+      "kind": "trait",
+      "name": "Dizzying Screech",
+      "text": "The bat releases a dizzying screech at one creature within 10 feet of it. If the target can hear the screech, it must succeed on a format=long or be disoriented until the end of its next turn. When a disoriented creature moves, it moves in a random direction."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "giant-boar.o5e-bfrd.2014",
+    "name": "Giant Boar",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 2,
+    "cr_text": "2",
+    "ac": 12,
+    "hp": 63,
+    "speed": {
+     "walk": 40
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Charge",
+      "text": "If the boar moves at least 20 feet straight toward a target and then hits it with a Tusk attack on the same turn, the target takes an extra average damage. If the target is a creature, it must succeed on a format=long or be knocked &Reference[prone]{prone}."
+     },
+     {
+      "kind": "trait",
+      "name": "Relentless",
+      "text": "If the giant boar takes 10 damage or less that would reduce it to 0 HP, it is reduced to 1 HP instead."
+     },
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The giant boar makes two Tusk attacks. If both attacks hit one creature, the target must succeed on a format=long or be knocked &Reference[prone]{prone}."
+     },
+     {
+      "kind": "trait",
+      "name": "Challenging Snort",
+      "text": "The boar snorts and stomps its feet at a creature it can see within 30 feet of it. The target must succeed on a format=long or be &Reference[frightened]{frightened} until the end of its next turn and have disadvantage on the next save it makes against being knocked prone by the boar."
+     },
+     {
+      "kind": "trait",
+      "name": "Tusk",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "giant-centipede.o5e-bfrd.2014",
+    "name": "Giant Centipede",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Small",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 13,
+    "hp": 14,
+    "speed": {
+     "walk": 30,
+     "climb": 30
+    },
+    "senses": [
+     "Keensense 30 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Swift Hunter",
+      "text": "The centipede moves up to its speed toward a hostile creature that it can see."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended, and the target must succeed on a con 11 format=long or take 2d6 poison average damage. If the poison damage reduces the target to 0 HP, the target is stable but &Reference[poisoned]{poisoned} for 1 hour, even after regaining HP, and is &Reference[paralyzed]{paralyzed} while poisoned in this way."
+     }
+    ]
+   },
+   {
+    "id": "giant-constrictor-snake.o5e-bfrd.2014",
+    "name": "Giant Constrictor Snake",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Huge",
+    "type": "Beast",
+    "cr": 2,
+    "cr_text": "2",
+    "ac": 12,
+    "hp": 63,
+    "speed": {
+     "walk": 30,
+     "swim": 30
+    },
+    "senses": [
+     "Keensense 10 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The snake makes one Bite attack and one Constrict attack, or it makes two Bite attacks."
+     },
+     {
+      "kind": "trait",
+      "name": "Crush",
+      "text": "One creature grappled by the snake must succeed on a format=long or take average damage and begin suffocating. The creature continues suffocating until the grapple ends."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended."
+     },
+     {
+      "kind": "trait",
+      "name": "Constrict",
+      "text": "extended. extended, and the target is &Reference[grappled]{grappled} (escape DC 14). Until this grapple ends, the creature is &Reference[restrained]{restrained}, and the snake can’t Constrict another target."
+     }
+    ]
+   },
+   {
+    "id": "giant-crab.o5e-bfrd.2014",
+    "name": "Giant Crab",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 15,
+    "hp": 13,
+    "speed": {
+     "walk": 30,
+     "swim": 30
+    },
+    "senses": [
+     "Keensense 30 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Amphibious",
+      "text": "The giant crab can breathe air and water."
+     },
+     {
+      "kind": "trait",
+      "name": "Pincer Pinch",
+      "text": "One breathing creature grappled by the crab must succeed on a format=long or be unable to speak or cast spells with verbal components and begin suffocating, as the crab squeezes the air from the target’s lungs. This effect lasts until the grapple ends."
+     },
+     {
+      "kind": "trait",
+      "name": "Pincer",
+      "text": "extended. extended, and the target is &Reference[grappled]{grappled} (escape DC 12). The crab has two pincers, each of which can grapple only one target."
+     }
+    ]
+   },
+   {
+    "id": "giant-crocodile.o5e-bfrd.2014",
+    "name": "Giant Crocodile",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Huge",
+    "type": "Beast",
+    "cr": 5,
+    "cr_text": "5",
+    "ac": 14,
+    "hp": 120,
+    "speed": {
+     "walk": 30,
+     "swim": 50
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Hold Breath",
+      "text": "The giant crocodile can hold its breath for 30 minutes."
+     },
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The crocodile makes one Bite attack and one Tail attack."
+     },
+     {
+      "kind": "trait",
+      "name": "Death Roll",
+      "text": "One creature grappled by the crocodile must make a format=long, taking average damage on a failed save, or half as much damage on a successful one."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended, and the target is &Reference[grappled]{grappled} (escape DC 16). Until this grapple ends, the target is &Reference[restrained]{restrained}, and the crocodile can’t Bite another target."
+     },
+     {
+      "kind": "trait",
+      "name": "Tail",
+      "text": "extended. extended. If the target is a creature, it must succeed on a str 16 format=long or be knocked &Reference[prone]{prone}."
+     }
+    ]
+   },
+   {
+    "id": "giant-eagle.o5e-bfrd.2014",
+    "name": "Giant Eagle",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 1,
+    "cr_text": "1",
+    "ac": 13,
+    "hp": 40,
+    "speed": {
+     "walk": 10,
+     "fly": 80
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Heightened Sight",
+      "text": "The giant eagle’s Perception is when perceiving by sight."
+     },
+     {
+      "kind": "trait",
+      "name": "Seabird",
+      "text": "The eagle can swim up to 30 feet on its turn, but it must start and end its movement either flying or on a solid surface, such as a ship or beach. If it is swimming at the end of its turn, it must succeed on a format=long save or it immediately begins to sink and suffocate. A suffocating eagle must succeed on a str 13 format=long to fly out of the substance where it is sinking."
+     },
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The eagle makes one Beak attack and one Talons attack."
+     },
+     {
+      "kind": "trait",
+      "name": "Beak",
+      "text": "extended. extended."
+     },
+     {
+      "kind": "trait",
+      "name": "Talon",
+      "text": "extended. extended, and the target is &Reference[grappled]{grappled} (escape DC 13) if it is a Medium or smaller creature. Until this grapple ends, the target is &Reference[restrained]{restrained}, and the eagle can’t use its Talons on another target."
+     }
+    ]
+   },
+   {
+    "id": "giant-elk.o5e-bfrd.2014",
+    "name": "Giant Elk",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Huge",
+    "type": "Beast",
+    "cr": 2,
+    "cr_text": "2",
+    "ac": 14,
+    "hp": 60,
+    "speed": {
+     "walk": 60
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Charge",
+      "text": "If the giant elk moves at least 20 feet straight toward a target and then hits it with a Ram attack on the same turn, the target takes an extra average damage. If the target is a creature, it must succeed on a str 14 format=long or be knocked &Reference[prone]{prone}."
+     },
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The elk makes one Ram attack and one Kick attack."
+     },
+     {
+      "kind": "trait",
+      "name": "Bolstering Bugle (27 HP or Higher)",
+      "text": "The elk bugles its might at its opponents, bolstering its confidence. It has advantage on the next attack roll it makes before the start of its next turn."
+     },
+     {
+      "kind": "trait",
+      "name": "Ram",
+      "text": "extended. extended."
+     },
+     {
+      "kind": "trait",
+      "name": "Kick",
+      "text": "extended. extended, and if the target is a Large or smaller creature, it must succeed on a str 14 format=long or be pushed up to 15 feet away from the elk."
+     }
+    ]
+   },
+   {
+    "id": "giant-fire-beetle.o5e-bfrd.2014",
+    "name": "Giant Fire Beetle",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Small",
+    "type": "Beast",
+    "cr": 0,
+    "cr_text": "0",
+    "ac": 13,
+    "hp": 7,
+    "speed": {
+     "walk": 30
+    },
+    "senses": [
+     "Keensense 30 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Illumination",
+      "text": "The giant fire beetle sheds bright light in a 10-foot radius and dim light for an additional 10 feet."
+     },
+     {
+      "kind": "action",
+      "name": "Igniting Mucus",
+      "text": "_Ranged Weapon Attack_: , range ., one target. _Hit_: average damage, and the target is covered in mucus that ignites after 1d4 rounds or if the target takes fire damage. An ignited creature takes 1d4 fire average damage at the start of each of its turns until a creature takes an action to douse the fire. A creature can remove the mucus before it ignites by taking an action."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "giant-fly.o5e-bfrd.2014",
+    "name": "Giant Fly",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 0,
+    "cr_text": "0",
+    "ac": 11,
+    "hp": 19,
+    "speed": {
+     "walk": 30,
+     "fly": 60
+    },
+    "senses": [
+     "Darkvision 60 ft."
+    ]
+   },
+   {
+    "id": "giant-frog.o5e-bfrd.2014",
+    "name": "Giant Frog",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 11,
+    "hp": 15,
+    "speed": {
+     "walk": 20,
+     "swim": 40
+    },
+    "senses": [
+     "Darkvision 30 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Amphibious",
+      "text": "The giant frog can breathe air and water."
+     },
+     {
+      "kind": "trait",
+      "name": "Standing Leap",
+      "text": "The giant frog's long jump is up to 20 feet and its high jump is up to 10 feet, with or without a running start."
+     },
+     {
+      "kind": "action",
+      "name": "Swallow",
+      "text": "The frog makes one Bite attack against a Small or smaller target it is grappling. If the attack hits, the target is swallowed, and the grapple ends. The swallowed target is &Reference[blinded]{blinded} and &Reference[restrained]{restrained}, it has total cover against attacks and other effects outside the frog, and it takes 2d4 acid average damage at the start of each of the frog’s turns. The frog can have only one target swallowed at a time.\nIf the frog takes any damage from the swallowed creature, the frog must succeed on a format=long at the end of that turn or regurgitate the creature, which falls &Reference[prone]{prone} in a space within 5 feet of the frog. If the frog dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 5 feet of movement, exiting prone."
+     },
+     {
+      "kind": "trait",
+      "name": "Reeling Tongue",
+      "text": "The frog lashes out its tongue at one Medium or smaller creature it can see within 15 feet of it. The target must succeed on a format=long or be pulled up to 10 feet closer to the frog."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended, and the target is &Reference[grappled]{grappled} (escape DC 12). Until this grapple ends, the target is &Reference[restrained]{restrained}, and the frog can’t Bite another target."
+     }
+    ]
+   },
+   {
+    "id": "giant-goat.o5e-bfrd.2014",
+    "name": "Giant Goat",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 0.5,
+    "cr_text": "1/2",
+    "ac": 11,
+    "hp": 25,
+    "speed": {
+     "walk": 40
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Charge",
+      "text": "If the giant goat moves at least 20 feet straight toward a target and then hits it with a Ram attack on the same turn, the target takes an extra average damage. If the target is a creature, it must succeed on a format=long or be knocked &Reference[prone]{prone}."
+     },
+     {
+      "kind": "trait",
+      "name": "Terrifying Scream",
+      "text": "When the goat takes damage, it can release a high-pitched scream, frightening creatures within 10 feet of it. Each creature in that area that can hear the scream must succeed on a format=long or be &Reference[frightened]{frightened} until the end of its next turn. A creature frightened in this way can’t be frightened by this goat’s Terrifying Scream again for the next 24 hours."
+     },
+     {
+      "kind": "trait",
+      "name": "Ram",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "giant-hyena.o5e-bfrd.2014",
+    "name": "Giant Hyena",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 1,
+    "cr_text": "1",
+    "ac": 12,
+    "hp": 42,
+    "speed": {
+     "walk": 50
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Cackling Chorus",
+      "text": "If three or more hyenas are all within 30 feet of each other, their cackling, grunts, whoops, and yips create a deafening chorus. A creature that starts its turn within 10 feet of such a hyena must succeed on a CON save or be &Reference[deafened]{deafened} until the start of its next turn. The DC is equal to 8 plus the number of participating hyenas."
+     },
+     {
+      "kind": "trait",
+      "name": "Warning Yip",
+      "text": "The hyena can emit a brief yip at one friendly hyena or gnoll it can see within 30 feet of it, warning the target of danger. The next attack roll against the target before the start of the hyena’s turn has disadvantage."
+     },
+     {
+      "kind": "trait",
+      "name": "Rampage",
+      "text": "When the giant hyena reduces a creature to 0 HP, it can move up to half its speed and make one Bite attack. If it does, attack rolls against it have advantage until the start of its next turn."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "giant-lizard.o5e-bfrd.2014",
+    "name": "Giant Lizard",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 12,
+    "hp": 15,
+    "speed": {
+     "walk": 30,
+     "climb": 30
+    },
+    "senses": [
+     "Darkvision 30 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Detach Tail (9 HP or Fewer)",
+      "text": "When the lizard takes damage, it can detach its tail, reducing the damage by average, and immediately move up to its speed without provoking opportunity attacks."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "giant-octopus.o5e-bfrd.2014",
+    "name": "Giant Octopus",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 1,
+    "cr_text": "1",
+    "ac": 11,
+    "hp": 44,
+    "speed": {
+     "walk": 10,
+     "swim": 60
+    },
+    "senses": [
+     "Darkvision 60 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Hold Breath",
+      "text": "While out of water, the octopus can hold its breath for 1 hour."
+     },
+     {
+      "kind": "trait",
+      "name": "Underwater Camouflage",
+      "text": "The giant octopus’s Stealth is 18 while underwater."
+     },
+     {
+      "kind": "trait",
+      "name": "Water Breathing",
+      "text": "The giant octopus can breathe only underwater."
+     },
+     {
+      "kind": "trait",
+      "name": "Ink Dash",
+      "text": "When a creature the octopus can see deals damage to it, the octopus can release a 20-foot-radius cloud of ink all around itself, if it is underwater. The area is heavily obscured until the end of the octopus’s next turn, although a significant current can disperse the ink. Then, the octopus can swim up to its swimming speed. If it does so, it immediately releases any creature it is grappling."
+     },
+     {
+      "kind": "trait",
+      "name": "Tentacle Slam",
+      "text": "The octopus slams a Medium or smaller creature it is grappling into a solid surface. The target must make a format=long, taking average damage on a failed save, or half as much damage on a successful one."
+     },
+     {
+      "kind": "trait",
+      "name": "Tentacles",
+      "text": "extended. extended, and the target is &Reference[grappled]{grappled} (escape DC 13), if it is a Huge or smaller creature. Until this grapple ends, the target is &Reference[restrained]{restrained}. The octopus can grapple up to two creatures at one time."
+     }
+    ]
+   },
+   {
+    "id": "giant-owl.o5e-bfrd.2014",
+    "name": "Giant Owl",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 12,
+    "hp": 15,
+    "speed": {
+     "walk": 5,
+     "fly": 60
+    },
+    "senses": [
+     "Darkvision 120 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "action",
+      "name": "Flyby",
+      "text": "The giant owl doesn’t provoke opportunity attacks when it flies out of an enemy’s reach."
+     },
+     {
+      "kind": "trait",
+      "name": "Heightened Hearing and Sight",
+      "text": "The giant owl’s Perception is while perceiving by hearing or sight."
+     },
+     {
+      "kind": "trait",
+      "name": "Quiet Wings",
+      "text": "The giant owl's Stealth is 19 while flying."
+     },
+     {
+      "kind": "trait",
+      "name": "Puffed Up Display",
+      "text": "When a creature the owl is aware of and that is within 30 feet of it attacks it, the owl can suddenly turn its piercing gaze on the creature, puff up its feathers, and release a quick hiss, startling the creature. The attacker has disadvantage on the attack roll."
+     },
+     {
+      "kind": "trait",
+      "name": "Talons",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "giant-poisonous-frog.o5e-bfrd.2014",
+    "name": "Giant Poisonous Frog",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 1,
+    "cr_text": "1",
+    "ac": 11,
+    "hp": 44,
+    "speed": {
+     "walk": 30,
+     "swim": 30
+    },
+    "senses": [
+     "Darkvision 30 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Amphibious",
+      "text": "The giant poisonous frog can breathe air and water."
+     },
+     {
+      "kind": "trait",
+      "name": "Standing Leap",
+      "text": "The giant poisonous frog's long jump is up to 20 feet and its high jump is up to 10 feet, with or without a running start."
+     },
+     {
+      "kind": "trait",
+      "name": "Toxic Skin",
+      "text": "The frog’s skin is coated in a hallucinogenic toxin. A creature that touches the frog or hits it with a melee attack while within 5 feet of it must make a format=long. On a failure, a creature is &Reference[poisoned]{poisoned} until the end of its next turn and experiences mild hallucinations while poisoned."
+     },
+     {
+      "kind": "action",
+      "name": "Swallow",
+      "text": "The frog makes one Bite attack against a Small or smaller target it is grappling. If the attack hits, the target is swallowed, and the grapple ends. The swallowed target is &Reference[blinded]{blinded} and &Reference[restrained]{restrained}, it has total cover against attacks and other effects outside the frog, and it takes average damage at the start of each of the frog’s turns. The frog can have only one target swallowed at a time.\nIf the frog takes any damage from the swallowed creature, the frog must succeed on a format=long at the end of that turn or regurgitate the creature, which falls &Reference[prone]{prone} in a space within 5 feet of the frog. If the frog dies, a swallowed creature is no longer restrained by it and can escape from the corpse using 5 feet of movement, exiting prone."
+     },
+     {
+      "kind": "trait",
+      "name": "Reeling Tongue",
+      "text": "The frog lashes out its tongue at one Large or smaller creature it can see within 20 feet of it. The target must succeed on a format=long or be pulled up to 15 feet closer to the frog."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended, and the target is &Reference[grappled]{grappled} (escape DC 13). Until this grapple ends, the target is &Reference[restrained]{restrained}, and the frog can’t Bite another target."
+     }
+    ]
+   },
+   {
+    "id": "giant-poisonous-snake.o5e-bfrd.2014",
+    "name": "Giant Poisonous Snake",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 12,
+    "hp": 14,
+    "speed": {
+     "walk": 30,
+     "swim": 30
+    },
+    "senses": [
+     "Keensense 10 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Reflexive Nip",
+      "text": "When a creature the snake can see hits it with a melee attack while within 5 feet of it, the snake can make a quick nip at the creature. The attacker must succeed on a format=long or be &Reference[poisoned]{poisoned} until the end of its next turn."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended, and the target must make a con 11 format=long, taking 2d4 poison average damage on a failed save, or half as much damage on a successful one."
+     }
+    ]
+   },
+   {
+    "id": "giant-rat.o5e-bfrd.2014",
+    "name": "Giant Rat",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Small",
+    "type": "Beast",
+    "cr": 0.125,
+    "cr_text": "1/8",
+    "hp": 9,
+    "speed": {
+     "walk": 30
+    },
+    "senses": [
+     "Darkvision 60 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Heightened Smell",
+      "text": "The giant rat’s Perception is when perceiving by smell."
+     },
+     {
+      "kind": "action",
+      "name": "Pack Tactics",
+      "text": "The giant rat has advantage on attack rolls against a creature if at least one of its allies is within 5 feet of the target and the ally isn’t incapacitated."
+     },
+     {
+      "kind": "trait",
+      "name": "Rat Plague",
+      "text": "Many rats, especially those found in urban environments and swamps, carry the following unique disease that spreads through their bites. At the GM’s discretion, a rat might not spread this disease, poisoning the target instead.\n**Rat Plague.** This disease is passed through the bites of infected rats, but rats are immune to the disease’s effects. Until the disease is cured, the creature is poisoned and can’t regain HP except by magical means. Every 24 hours that elapse, the infected creature must repeat the save (using the DC of the infecting rat’s Bite), reducing its HP maximum by 3 (1d6 max average{1d6}) on a failure. The disease is cured on a success. This reduction lasts until the creature finishes a long rest after the disease is cured. The creature dies if the disease reduces its HP maximum to 0."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended. If the target is a creature, it must make a constitution 10 save. On a failure, the target contracts the _rat plague_ disease or is poisoned until the end of its next turn (the GM’s choice)."
+     }
+    ]
+   },
+   {
+    "id": "giant-scorpion.o5e-bfrd.2014",
+    "name": "Giant Scorpion",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 3,
+    "cr_text": "3",
+    "ac": 15,
+    "hp": 76,
+    "speed": {
+     "walk": 40,
+     "burrow": 20
+    },
+    "senses": [
+     "Keensense 60 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The giant scorpion makes two Claw attacks and one Sting attack."
+     },
+     {
+      "kind": "action",
+      "name": "Reflexive Sting",
+      "text": "When a creature the scorpion can see attacks it while within 10 feet of the scorpion, the scorpion can whip its tail defensively at the creature. The attacker must succeed on a format=long or take average damage."
+     },
+     {
+      "kind": "trait",
+      "name": "Claw",
+      "text": "extended. extended, and the target is &Reference[grappled]{grappled} (escape DC 12). The scorpion has two claws, each of which can grapple only one target."
+     },
+     {
+      "kind": "trait",
+      "name": "Stinger",
+      "text": "extended. extended, and the target must succeed on a con 12 format=long or be &Reference[poisoned]{poisoned}."
+     }
+    ]
+   },
+   {
+    "id": "giant-seahorse.o5e-bfrd.2014",
+    "name": "Giant Seahorse",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 0.5,
+    "cr_text": "1/2",
+    "ac": 13,
+    "hp": 25,
+    "speed": {
+     "swim": 40
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Charge",
+      "text": "If the giant seahorse moves at least 20 feet straight toward a target and then hits it with a Ram attack on the same turn, the target takes an extra average damage. If the target is a creature, it must succeed on a format=long or be knocked &Reference[prone]{prone}."
+     },
+     {
+      "kind": "trait",
+      "name": "Underwater Camouflage",
+      "text": "The giant seahorse’s Stealth is 19 while underwater."
+     },
+     {
+      "kind": "trait",
+      "name": "Water Breathing",
+      "text": "The giant seahorse can breathe only underwater."
+     },
+     {
+      "kind": "trait",
+      "name": "Grasping Tail",
+      "text": "The seahorse grabs one Medium or smaller creature within 10 feet of it. The target must succeed on a format=long save or be &Reference[grappled]{grappled} (escape DC 12). Until this grapple ends, the target is &Reference[restrained]{restrained}, and the seahorse can’t use Grasping Tail on another creature."
+     },
+     {
+      "kind": "trait",
+      "name": "Ram",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "giant-shark.o5e-bfrd.2014",
+    "name": "Giant Shark",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Huge",
+    "type": "Beast",
+    "cr": 5,
+    "cr_text": "5",
+    "ac": 13,
+    "hp": 126,
+    "speed": {
+     "swim": 50
+    },
+    "senses": [
+     "Keensense 60 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "action",
+      "name": "Blood Frenzy",
+      "text": "The giant shark has advantage on melee attack rolls against any creature that doesn't have all its HP."
+     },
+     {
+      "kind": "trait",
+      "name": "Blood Sense",
+      "text": "The giant shark can pinpoint, by scent, the location of creatures that don’t have all of their HP within 120 feet of it and can sense the general direction of such creatures within 1 mile of it."
+     },
+     {
+      "kind": "trait",
+      "name": "Electrical Sensitivity",
+      "text": "Whenever the shark takes lightning damage, it must succeed on a format=long or be &Reference[incapacitated]{incapacitated} until the end of its next turn."
+     },
+     {
+      "kind": "trait",
+      "name": "Water Breathing",
+      "text": "The giant shark can breathe only underwater."
+     },
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The shark makes two Bite attacks."
+     },
+     {
+      "kind": "trait",
+      "name": "Swift Hunter",
+      "text": "The shark moves up to half its speed toward a hostile creature that it can see. This movement doesn’t provoke opportunity attacks."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "giant-spider.o5e-bfrd.2014",
+    "name": "Giant Spider",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 1,
+    "cr_text": "1",
+    "ac": 15,
+    "hp": 40,
+    "speed": {
+     "walk": 30,
+     "climb": 30
+    },
+    "senses": [
+     "Darkvision 60 ft.",
+     "Keensense 10 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Spider Climb",
+      "text": "The giant spider can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
+     },
+     {
+      "kind": "trait",
+      "name": "Web Sense",
+      "text": "While in contact with a web, the giant spider knows the exact location of any other creature in contact with the same web."
+     },
+     {
+      "kind": "trait",
+      "name": "Web Walker",
+      "text": "The giant spider ignores movement restrictions caused by webbing."
+     },
+     {
+      "kind": "trait",
+      "name": "Web Shot",
+      "text": "The spider launches a gob of webbing at one creature it can see within 30 feet of it. The target must succeed on a format=long or be &Reference[restrained]{restrained}. A creature, including the restrained target, can take its action to free the target from the webbing by succeeding on a str 12 format=long. The webbing can also be attacked and destroyed (AC 10; HP 5; vulnerability to fire damage; immunity to bludgeoning, poison, and psychic damage)."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended, and the target must make a con 13 format=long, taking 3d6 poison average damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 HP, the target is stable but &Reference[poisoned]{poisoned} for 1 hour, even after regaining HP, and is &Reference[paralyzed]{paralyzed} while poisoned in this way."
+     }
+    ]
+   },
+   {
+    "id": "giant-vulture.o5e-bfrd.2014",
+    "name": "Giant Vulture",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 1,
+    "cr_text": "1",
+    "ac": 10,
+    "hp": 46,
+    "speed": {
+     "walk": 10,
+     "fly": 60
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Carrion Sense",
+      "text": "The giant vulture can pinpoint, by scent, the location of carrion, dead creatures, and Undead without the Incorporeal Movement trait within 60 feet of it."
+     },
+     {
+      "kind": "trait",
+      "name": "Heightened Sight and Smell",
+      "text": "The giant vulture’s Perception is when perceiving by sight or smell."
+     },
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The vulture makes one Beak attack and one Talons attack."
+     },
+     {
+      "kind": "trait",
+      "name": "Defensive Bile",
+      "text": "When a creature the vulture can see hits it with a melee attack while within 5 feet of it, the vulture can spit partially digested carrion at the creature. The attacker must succeed on a format=long or take average and be &Reference[incapacitated]{incapacitated} until the end of its next turn."
+     },
+     {
+      "kind": "action",
+      "name": "Pack Tactics",
+      "text": "The giant vulture has advantage on attack rolls against a creature if at least one of its allies is within 5 feet of the target and the ally isn’t incapacitated."
+     },
+     {
+      "kind": "trait",
+      "name": "Beak",
+      "text": "extended. extended."
+     },
+     {
+      "kind": "trait",
+      "name": "Talons",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "giant-wasp.o5e-bfrd.2014",
+    "name": "Giant Wasp",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.5,
+    "cr_text": "1/2",
+    "ac": 12,
+    "hp": 25,
+    "speed": {
+     "walk": 10,
+     "fly": 50
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Assailing Pheromone",
+      "text": "When the wasp takes damage, it can release a scent perceptible only to other wasps. Each wasp within 10 feet of this wasp has advantage on the next attack roll it makes before the end of its next turn."
+     },
+     {
+      "kind": "trait",
+      "name": "Sting",
+      "text": "extended. extended, and the target must succeed on a con 12 format=long or take 3d6 poison average damage. If the poison damage reduces the target to 0 HP, the target is stable but &Reference[poisoned]{poisoned} for 1 hour, even after regaining HP, and is &Reference[paralyzed]{paralyzed} while poisoned in this way."
+     }
+    ]
+   },
+   {
+    "id": "giant-weasel.o5e-bfrd.2014",
+    "name": "Giant Weasel",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 13,
+    "hp": 14,
+    "speed": {
+     "walk": 40
+    },
+    "senses": [
+     "Darkvision 60 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Heightened Hearing and Smell",
+      "text": "The giant weasel’s Perception is while perceiving by hearing or smell."
+     },
+     {
+      "kind": "trait",
+      "name": "Repellent Spray",
+      "text": "When a creature the weasel can see moves to a space within 15 feet of it, the weasel can release a pungent spray at the creature. The target must succeed on a format=long or be &Reference[poisoned]{poisoned} until the end of its next turn. While poisoned, the creature can’t move to a space within 5 feet of the weasel."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended. Instead of dealing damage, the weasel can steal one item the target is wearing or carrying, provided the item weighs no more than 10 pounds, isn’t a weapon, and isn’t wrapped around or firmly attached to the target. For example, a weasel could steal a hat or belt pouch but not a creature’s shirt or armor."
+     }
+    ]
+   },
+   {
+    "id": "giant-wolf-spider.o5e-bfrd.2014",
+    "name": "Giant Wolf Spider",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 13,
+    "hp": 14,
+    "speed": {
+     "walk": 40,
+     "climb": 40
+    },
+    "senses": [
+     "Darkvision 60 ft.",
+     "Keensense 10 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Spider Climb",
+      "text": "The giant wolf spider can climb difficult surfaces, including upside down on ceilings, without needing to make an ability check."
+     },
+     {
+      "kind": "trait",
+      "name": "Standing Leap",
+      "text": "The giant wolf spider's long jump is up to 20 feet and its high jump is up to 10 feet, with or without a running start."
+     },
+     {
+      "kind": "trait",
+      "name": "Hunter’s Leap",
+      "text": "The spider jumps up to 20 feet horizontally or up to 10 feet vertically toward a hostile creature that it can see. This movement doesn’t provoke opportunity attacks."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended, and the target must make a con 12 format=long, taking 2d4 poison average damage on a failed save, or half as much damage on a successful one. If the poison damage reduces the target to 0 HP, the target is stable but &Reference[poisoned]{poisoned} for 1 hour, even after regaining HP, and is &Reference[paralyzed]{paralyzed} while poisoned in this way."
      }
     ]
    },
@@ -2152,6 +3605,63 @@
       "kind": "reaction",
       "name": "Trained Shift",
       "text": "If the horse's rider is subjected to an effect that would knock it prone or dismount it, the horse can shift its body to assist the rider. The rider has advantage on the check or save to avoid the effect."
+     }
+    ]
+   },
+   {
+    "id": "hunter-shark.o5e-bfrd.2014",
+    "name": "Hunter Shark",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 2,
+    "cr_text": "2",
+    "ac": 12,
+    "hp": 63,
+    "speed": {
+     "swim": 40
+    },
+    "senses": [
+     "Keensense 30 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "action",
+      "name": "Blood Frenzy",
+      "text": "The hunter shark has advantage on melee attack rolls against any creature that doesn't have all its HP."
+     },
+     {
+      "kind": "trait",
+      "name": "Blood Sense",
+      "text": "The hunter shark can pinpoint, by scent, the location of creatures that don’t have all of their HP within 60 feet of it and can sense the general direction of such creatures within 1 mile of it."
+     },
+     {
+      "kind": "trait",
+      "name": "Electrical Sensitivity",
+      "text": "Whenever the shark takes lightning damage, it must succeed on a format=long or be &Reference[incapacitated]{incapacitated} until the end of its next turn."
+     },
+     {
+      "kind": "trait",
+      "name": "Water Breathing",
+      "text": "The hunter shark can breathe only underwater."
+     },
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The shark makes two Bite attacks."
+     },
+     {
+      "kind": "trait",
+      "name": "Swift Hunter",
+      "text": "The shark moves up to half its speed toward a hostile creature that it can see. This movement doesn’t provoke opportunity attacks."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended."
      }
     ]
    },
@@ -3216,6 +4726,9 @@
       "name": "Bite",
       "text": "_Melee Weapon Attack:_ +6 to hit, reach 5 ft., one creature. _Hit:_ 14 (3d6+4) piercing damage."
      }
+    ],
+    "senses": [
+     "Keensense 120 ft."
     ]
    },
    {
@@ -3480,6 +4993,79 @@
       "kind": "action",
       "name": "Bite",
       "text": "_Melee Weapon Attack:_ +6 to hit, reach 10 ft., one target. _Hit:_ 11 (2d6+4) piercing damage."
+     }
+    ]
+   },
+   {
+    "id": "poisonous-snake.o5e-bfrd.2014",
+    "name": "Poisonous Snake",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Tiny",
+    "type": "Beast",
+    "cr": 0.125,
+    "cr_text": "1/8",
+    "ac": 11,
+    "hp": 9,
+    "speed": {
+     "walk": 30,
+     "swim": 30
+    },
+    "senses": [
+     "Keensense 10 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Reflexive Nip",
+      "text": "When a creature the snake can see hits it with a melee attack while within 5 feet of it, the snake can make a quick nip at the creature. The attacker must succeed on a format=long or be &Reference[poisoned]{poisoned} until the end of its next turn."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended, and the target must succeed on a con 10 format=long or take 1d4 poison average damage."
+     }
+    ]
+   },
+   {
+    "id": "polar-bear.o5e-bfrd.2014",
+    "name": "Polar Bear",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 2,
+    "cr_text": "2",
+    "ac": 12,
+    "hp": 60,
+    "speed": {
+     "walk": 40,
+     "swim": 30
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Heightened Smell",
+      "text": "The polar bear’s Perception is when perceiving by smell."
+     },
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The polar bear makes one Bite attack and one Claws attack. If both attacks hit one creature, the target is &Reference[grappled]{grappled} (escape DC 15). The bear can grapple only one creature at a time."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended."
+     },
+     {
+      "kind": "trait",
+      "name": "Claws",
+      "text": "extended. extended."
      }
     ]
    },
@@ -3987,6 +5573,58 @@
     ]
    },
    {
+    "id": "reef-shark.o5e-bfrd.2014",
+    "name": "Reef Shark",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.5,
+    "cr_text": "1/2",
+    "ac": 12,
+    "hp": 27,
+    "speed": {
+     "swim": 40
+    },
+    "senses": [
+     "Keensense 30 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Blood Sense",
+      "text": "The reef shark can pinpoint, by scent, the location of creatures that don’t have all of their HP within 60 feet of it and can sense the general direction of such creatures within 1 mile of it."
+     },
+     {
+      "kind": "trait",
+      "name": "Electrical Sensitivity",
+      "text": "Whenever the shark takes lightning damage, it must succeed on a format=long or be &Reference[incapacitated]{incapacitated} until the end of its next turn."
+     },
+     {
+      "kind": "trait",
+      "name": "Water Breathing",
+      "text": "The reef shark can breathe only underwater."
+     },
+     {
+      "kind": "trait",
+      "name": "Stealthy Hunter",
+      "text": "The shark takes the &Reference[Hide]{Hide} action."
+     },
+     {
+      "kind": "action",
+      "name": "Pack Tactics",
+      "text": "The reef shark has advantage on attack rolls against a creature if at least one of its allies is within 5 feet of the target and the ally isn’t incapacitated."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
     "id": "rhinoceros.o5e-bfrd.2014",
     "name": "Rhinoceros",
     "source": "o5e-bfrd",
@@ -4044,6 +5682,106 @@
       "kind": "action",
       "name": "Gore",
       "text": "_Melee Weapon Attack:_ +7 to hit, reach 5 ft., one target. _Hit:_ 12 (2d6+5) bludgeoning damage."
+     }
+    ]
+   },
+   {
+    "id": "riding-horse.o5e-bfrd.2014",
+    "name": "Riding Horse",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 10,
+    "hp": 15,
+    "speed": {
+     "walk": 60
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Easy Gait",
+      "text": "The horse’s steps are smooth and steady. A creature riding the horse has advantage on saves against exhaustion caused by a Forced March (see **Traveling** in Chapter 6 of _Player’s Guide_)."
+     },
+     {
+      "kind": "trait",
+      "name": "Hooves",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "saber-toothed-tiger.o5e-bfrd.2014",
+    "name": "Saber-Toothed Tiger",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 2,
+    "cr_text": "2",
+    "ac": 12,
+    "hp": 63,
+    "speed": {
+     "walk": 40
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Heightened Smell",
+      "text": "The saber-toothed tiger’s Perception is when perceiving by smell."
+     },
+     {
+      "kind": "trait",
+      "name": "Pounce",
+      "text": "If the saber-toothed tiger moves at least 20 feet straight toward a creature and then hits it with a Claw attack on the same turn, that target must succeed on a save or be knocked &Reference[prone]{prone}. If the target is prone, the saber-toothed tiger can make one Bite attack against it as a bonus action."
+     },
+     {
+      "kind": "action",
+      "name": "Multiattack",
+      "text": "The tiger makes one Bite attack and one Claws attack."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended, and the target must succeed on a dex 14 format=long or suffer a puncture wound. A creature suffering a puncture wound loses 1d10 average HP at the start of each of its turns as the wound bleeds excessively. Any creature can take an action to stanch the wound with a successful medicine 12 format=long. The wound also closes if the target receives magical healing."
+     },
+     {
+      "kind": "trait",
+      "name": "Claws",
+      "text": "extended. extended."
+     }
+    ]
+   },
+   {
+    "id": "scorpion.o5e-bfrd.2014",
+    "name": "Scorpion",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Tiny",
+    "type": "Beast",
+    "cr": 0,
+    "cr_text": "0",
+    "ac": 11,
+    "hp": 8,
+    "speed": {
+     "walk": 10
+    },
+    "senses": [
+     "Keensense 10 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Sting",
+      "text": "extended. extended, and the target must make a constitution 10 save or take 1d4 poison average damage."
      }
     ]
    },
@@ -4979,6 +6717,235 @@
     ]
    },
    {
+    "id": "swarm-of-insects.o5e-bfrd.2014",
+    "name": "Swarm of Insects",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.5,
+    "cr_text": "1/2",
+    "ac": 12,
+    "hp": 24,
+    "speed": {
+     "walk": 20,
+     "climb": 20
+    },
+    "senses": [
+     "Keensense 10 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Crawling Swarm",
+      "text": "A creature in the swarm’s space is covered in crawling and buzzing insects. If the creature casts a spell with a somatic component, it must succeed on a format=long or the spell fails to cast, expending the action required to cast it but not the spell slot or daily use."
+     },
+     {
+      "kind": "trait",
+      "name": "Swarm",
+      "text": "The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny creature. The swarm can’t regain HP or gain temporary HP."
+     },
+     {
+      "kind": "trait",
+      "name": "Swarm Resilience",
+      "text": "The swarm is resistant to bludgeoning, piercing, and slashing damage, and it is immune to the charmed, frightened, grappled, paralyzed, petrified, prone, restrained, and stunned conditions."
+     },
+     {
+      "kind": "trait",
+      "name": "Bite",
+      "text": "extended. extended, or 2d4 piercing average damage if the swarm has half of its HP or fewer."
+     }
+    ]
+   },
+   {
+    "id": "swarm-of-poisonous-snakes.o5e-bfrd.2014",
+    "name": "Swarm of Poisonous Snakes",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 2,
+    "cr_text": "2",
+    "ac": 14,
+    "hp": 48,
+    "speed": {
+     "walk": 30,
+     "swim": 30
+    },
+    "senses": [
+     "Keensense 10 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Poisonous Swarm",
+      "text": "The hissing, spitting, and constant nipping of snakes in the swarm leaves the swarm’s space dripping with poison. A creature that starts its turn in the swarm’s space must succeed on a format=long or be &Reference[poisoned]{poisoned} until the start of its next turn."
+     },
+     {
+      "kind": "trait",
+      "name": "Swarm",
+      "text": "The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny creature. The swarm can’t regain HP or gain temporary HP."
+     },
+     {
+      "kind": "trait",
+      "name": "Swarm Resilience",
+      "text": "The swarm is resistant to bludgeoning, piercing, and slashing damage, and it is immune to the charmed, frightened, grappled, paralyzed, petrified, prone, restrained, and stunned conditions."
+     },
+     {
+      "kind": "action",
+      "name": "Bites",
+      "text": "_Melee Weapon Attack_: , reach 0 ft., one target in the swarm’s space. extended, or 2d4 piercing average damage if the swarm has half of its HP or fewer. If the target is a creature, it must make a con 14 format=long, taking 4d8 poison average damage on a failed save, or half as much damage on a successful one."
+     }
+    ]
+   },
+   {
+    "id": "swarm-of-quippers.o5e-bfrd.2014",
+    "name": "Swarm of Quippers",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 1,
+    "cr_text": "1",
+    "ac": 13,
+    "hp": 34,
+    "speed": {
+     "swim": 40
+    },
+    "senses": [
+     "Darkvision 60 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "action",
+      "name": "Blood Frenzy",
+      "text": "The swarm of quippers has advantage on melee attack rolls against any creature that doesn't have all its HP."
+     },
+     {
+      "kind": "trait",
+      "name": "Heightened Smell",
+      "text": "The swarm of quippers’s Perception is when perceiving by smell."
+     },
+     {
+      "kind": "trait",
+      "name": "Swarm",
+      "text": "The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny creature. The swarm can’t regain HP or gain temporary HP."
+     },
+     {
+      "kind": "trait",
+      "name": "Water Breathing",
+      "text": "The swarm of quippers can breathe only underwater."
+     },
+     {
+      "kind": "trait",
+      "name": "Swarm Resilience",
+      "text": "The swarm is resistant to bludgeoning, piercing, and slashing damage, and it is immune to the charmed, frightened, grappled, paralyzed, petrified, prone, restrained, and stunned conditions."
+     },
+     {
+      "kind": "action",
+      "name": "Bites",
+      "text": "_Melee Weapon Attack_: , reach 0 ft., one creature in the swarm’s space. extended, or 2d8 piercing average damage if the swarm has half of its HP or fewer, and the target must succeed on a dex 13 format=long or have its flesh shredded by the attack. A creature with shredded flesh loses 1d8 average HP at the start of each of its turns as the wound bleeds profusely. Any creature can take an action to stanch the wound with a successful medicine 10 format=long. The wound also closes if the target receives magical healing."
+     }
+    ]
+   },
+   {
+    "id": "swarm-of-rats.o5e-bfrd.2014",
+    "name": "Swarm of Rats",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "hp": 14,
+    "speed": {
+     "walk": 30
+    },
+    "senses": [
+     "Darkvision 30 ft."
+    ],
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Heightened Smell",
+      "text": "The swarm of rats’s Perception is when perceiving by smell."
+     },
+     {
+      "kind": "trait",
+      "name": "Swarm",
+      "text": "The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny creature. The swarm can’t regain HP or gain temporary HP."
+     },
+     {
+      "kind": "trait",
+      "name": "Swarm Resilience",
+      "text": "The swarm is resistant to bludgeoning, piercing, and slashing damage, and it is immune to the charmed, frightened, grappled, paralyzed, petrified, prone, restrained, and stunned conditions."
+     },
+     {
+      "kind": "trait",
+      "name": "Rat Plague",
+      "text": "Many rats, especially those found in urban environments and swamps, carry the following unique disease that spreads through their bites. At the GM’s discretion, a rat might not spread this disease, poisoning the target instead.\n**Rat Plague.** This disease is passed through the bites of infected rats, but rats are immune to the disease’s effects. Until the disease is cured, the creature is poisoned and can’t regain HP except by magical means. Every 24 hours that elapse, the infected creature must repeat the save (using the DC of the infecting rat’s Bite), reducing its HP maximum by 3 (1d6 max average{1d6}) on a failure. The disease is cured on a success. This reduction lasts until the creature finishes a long rest after the disease is cured. The creature dies if the disease reduces its HP maximum to 0."
+     },
+     {
+      "kind": "trait",
+      "name": "Bites",
+      "text": "extended. extended, or 1d6 piercing average damage if the swarm has half of its HP or fewer. If the target is a creature, it must make a constitution 9 save. On a failure, the target contracts the _rat plague_ disease or is poisoned until the end of its next turn (the GM’s choice)."
+     }
+    ]
+   },
+   {
+    "id": "swarm-of-ravens.o5e-bfrd.2014",
+    "name": "Swarm of Ravens",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Medium",
+    "type": "Beast",
+    "cr": 0.25,
+    "cr_text": "1/4",
+    "ac": 12,
+    "hp": 13,
+    "speed": {
+     "walk": 10,
+     "fly": 50
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Carrion Sense",
+      "text": "The swarm of ravens can pinpoint, by scent, the location of carrion, dead creatures, and Undead without the Incorporeal Movement trait within 60 feet of it."
+     },
+     {
+      "kind": "trait",
+      "name": "Pilfering Swarm",
+      "text": "A creature in the swarm’s space is surrounded by ravens pecking and pulling at its clothing, hair, fur, and belongings. If a creature in the swarm’s space casts a spell with a material component, it must succeed on a format=long or the spell fails to cast, expending the action required to cast it but not the spell slot or daily use, as the ravens steal the component."
+     },
+     {
+      "kind": "trait",
+      "name": "Swarm",
+      "text": "The swarm can occupy another creature’s space and vice versa, and the swarm can move through any opening large enough for a Tiny creature. The swarm can’t regain HP or gain temporary HP."
+     },
+     {
+      "kind": "trait",
+      "name": "Swarm Resilience",
+      "text": "The swarm is resistant to bludgeoning, piercing, and slashing damage, and it is immune to the charmed, frightened, grappled, paralyzed, petrified, prone, restrained, and stunned conditions."
+     },
+     {
+      "kind": "trait",
+      "name": "Beak",
+      "text": "extended. extended, or 1d8 piercing average damage if the swarm has half of its HP or fewer."
+     }
+    ]
+   },
+   {
     "id": "tiger.o5e-bfrd.2014",
     "name": "Tiger",
     "source": "o5e-bfrd",
@@ -5386,6 +7353,40 @@
       "kind": "action",
       "name": "Talons",
       "text": "_Melee Weapon Attack:_ +5 to hit, reach 5 ft., one target. _Hit:_ 7 (2d4+2) slashing damage."
+     }
+    ]
+   },
+   {
+    "id": "war-horse.o5e-bfrd.2014",
+    "name": "War Horse",
+    "source": "o5e-bfrd",
+    "source_name": "Black Flag SRD",
+    "license": "CC-BY-4.0",
+    "edition": "2014",
+    "size": "Large",
+    "type": "Beast",
+    "cr": 0.5,
+    "cr_text": "1/2",
+    "ac": 15,
+    "hp": 22,
+    "speed": {
+     "walk": 60
+    },
+    "text_blocks": [
+     {
+      "kind": "trait",
+      "name": "Trampling Charge",
+      "text": "If the horse moves at least 20 feet straight toward a creature and then hits it with a Hooves attack on the same turn, that target must succeed on a format=long or be knocked &Reference[prone]{prone}. If the target is prone, the horse can make another Hooves attack against it as a bonus action."
+     },
+     {
+      "kind": "trait",
+      "name": "Trained Shift",
+      "text": "If the horse’s rider is subjected to an effect that would knock it prone or dismount it, the horse can shift its body to assist the rider. The rider has advantage on the check or save to avoid the effect."
+     },
+     {
+      "kind": "trait",
+      "name": "Hooves",
+      "text": "extended. extended."
      }
     ]
    },

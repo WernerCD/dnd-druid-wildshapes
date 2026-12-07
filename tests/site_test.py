@@ -96,7 +96,7 @@ def run(page, base, check):
     boxes = page.locator("#licCtl input[data-lic]").evaluate_all("l => l.map(i => [i.dataset.lic, i.checked])")
     check(dict(boxes) == {"std": True, "facts": True, "ogl": False, "third": False}, f"Sources bar: Standard and facts on, OGL/third-party off by default ({boxes})")
     bar = page.locator("#licCtl").inner_text()
-    check(page.locator("#licCtl .lic-n").count() == 4 and "252" in bar and "92" in bar, f"each source class shows its count ({bar!r})")
+    check(page.locator("#licCtl .lic-n").count() == 4 and "262" in bar and "140" in bar, f"each source class shows its count ({bar!r})")
     n_std = page.locator("#list .card").count()
     check(page.locator("#list .card .lic-badge.lic-std, #list .card .lic-badge.lic-facts").count() == n_std, f"default list: each card has an SRD or facts badge ({n_std})")
     page.click("#srcSum"); page.click("#srcAll"); page.keyboard.press("Escape"); page.wait_for_timeout(200)
@@ -107,16 +107,16 @@ def run(page, base, check):
     page.locator("#licCtl input[data-lic=ogl]").check()
     page.wait_for_function("document.querySelectorAll('#list .card .lic-badge.lic-ogl').length > 200", timeout=15000)
     n_ogl = page.locator("#list .card .lic-badge.lic-ogl").count()
-    check(n_ogl == 252 and ogl_reqs and "lic=std.facts.ogl" in page.url, f"OGL loads on demand and adds 252 Beasts ({n_ogl}, link keeps it)")
+    check(n_ogl == 262 and ogl_reqs and "lic=std.facts.ogl" in page.url, f"OGL loads on demand and adds 262 Beasts ({n_ogl}, link keeps it)")
     page.locator("#licCtl input[data-lic=std]").uncheck()
     page.locator("#licCtl input[data-lic=facts]").uncheck()
     page.wait_for_timeout(300)
-    check(page.locator("#list .card .lic-badge.lic-std, #list .card .lic-badge.lic-facts").count() == 0 and page.locator("#list .card").count() == 252
+    check(page.locator("#list .card .lic-badge.lic-std, #list .card .lic-badge.lic-facts").count() == 0 and page.locator("#list .card").count() == 262
           and page.locator("#othersSec").is_hidden(), "unticking Standard and facts leaves only the OGL Beasts")
     page.locator("#licCtl input[data-lic=ogl]").uncheck()
     page.locator("#licCtl input[data-lic=third]").check()
     page.wait_for_function("document.querySelectorAll('#list .card .lic-badge.lic-third').length > 50", timeout=15000)
-    check(page.locator("#list .card").count() == 92, f"Third-party (CC BY / ORC) alone lists the 92 Black Flag Beasts ({page.locator('#list .card').count()})")
+    check(page.locator("#list .card").count() == 140, f"Third-party (CC BY / ORC) alone lists its 140 Beasts ({page.locator('#list .card').count()})")
     # Books filter: the third-party books are listed under "Third-party" and are on
     page.click("#srcSum")
     check("Third-party" in page.locator("#srcList .src-group").evaluate_all("l => l.map(e => e.textContent)") and page.locator('#srcList input[data-src="Black Flag SRD"]').is_checked(),
